@@ -159,7 +159,7 @@ def fcodes_table(r):
 # The supply coding's notes, in plain sentences. Each key's first item is code/05's note as written; the second is what the appendix prints.
 NOTES = {
     "Australia": ("Fentanyl use noted, illicit or diverted unclear. Non-prescribed fentanyl among people who inject drugs, 5-9% a year nationally in 2018-23; fentanyl among clandestine-laboratory substances in 2017-18, with no count; no illicit market reported",
-                  "Fentanyl use is reported, but whether it is illicit or diverted is unclear. Between 5% and 9% of people who inject drugs in the national sample used non-prescribed fentanyl each year in 2018–23, and fentanyl was among the substances of clandestine laboratories in 2017–18, without a count. No illicit market is reported."),
+                  "Fentanyl use is reported, but whether it is illicit or diverted is unclear. Between 5% and 9% of people who inject drugs in the national sample used non-prescribed fentanyl each year in 2018–23, and fentanyl was among the substances of clandestine laboratories in 2017–18, without a count. The sources do not report an illicit market."),
     "Austria": ("Treatment data count non-prescribed fentanyl (12 mentions in 2021); fentanyl in 5% of drug-death toxicology in 2021; high-potency painkillers like fentanyl called isolated cases",
                 "Treatment data counted non-prescribed fentanyl 12 times in 2021, and fentanyl appeared in 5% of drug-death toxicology that year. The reports call high-potency painkillers such as fentanyl isolated cases."),
     "Belgium": ("The treatment register merges illicit and diverted fentanyl; under 0.1% of treatment episodes in 2022",
@@ -177,7 +177,7 @@ NOTES = {
     "Germany": ("Misuse linked with diverted pharmaceuticals, Bavaria especially; an outbreak of deaths in the same period as the Bulgarian and Slovak ones. Small fentanyl laboratories dismantled in 2007 and 2015 (episodic in the alternative coding)",
                 "Misuse is linked with diverted pharmaceuticals, especially in Bavaria, and an outbreak of deaths came in the same period as those in Bulgaria and Slovakia. Small fentanyl laboratories were dismantled in 2007 and 2015, which makes Germany episodic in the alternative coding."),
     "Greece": ("An illicit production site seized; no market reported; the 2020 national report doesn't mention fentanyl",
-               "An illicit production site was seized, but no market is reported, and the 2020 national report does not mention fentanyl."),
+               "An illicit production site was seized, but the sources do not report a market, and the 2020 national report does not mention fentanyl."),
     "Italy": ("Sporadic analogue detections only (first analogue deaths notified in 2018); non-prescribed fentanyl the main drug for 6 people in treatment in 2021; the 2021 wastewater survey tested for analogues",
               "Only sporadic detections of analogues are reported, and the first deaths from analogues were notified in 2018. Non-prescribed fentanyl was the main drug for 6 people in treatment in 2021, and the 2021 wastewater survey tested for analogues."),
     "Latvia": ("Carfentanil first found in 2012 but scarce until 2015; analogues still growing at the expense of heroin in 2019. The first year dates the market, not earlier isolated seizures: 43 g of 3-methylfentanyl was seized in 2006",
@@ -185,15 +185,15 @@ NOTES = {
     "Lithuania": ("A recent increase in carfentanil trafficking cases, seizures and toxicology findings, reported in 2018; scale and dates not given",
                   "A recent increase in carfentanil trafficking cases, seizures and toxicology findings was reported in 2018, without its scale or dates."),
     "Portugal": ("An illicit production site seized; no market reported",
-                 "An illicit production site was seized, but no market is reported."),
+                 "An illicit production site was seized, but the sources do not report a market."),
     "Slovakia": ("A brief outbreak in the early 2010s, during a heroin shortage; an illicit laboratory dismantled in 2011",
                  "A brief outbreak came in the early 2010s, during a heroin shortage, and an illicit laboratory was dismantled in 2011."),
     "Spain": ("OEDA counts fentanyl among therapeutic opioid painkillers; 12 emergency episodes in 2022; no illicit manufacture reported",
-              "Spain's drug observatory counts fentanyl among therapeutic opioid painkillers; it recorded 12 emergency episodes in 2022 and reports no illicit manufacture."),
+              "Spain's drug observatory counts fentanyl among therapeutic opioid painkillers; it recorded 12 emergency episodes in 2022 and does not report illicit manufacture."),
     "Sweden": ("A separate online market, dismantled by prosecutions in 2017-2018; no reports after early 2018. Brief episodes in the mid-1990s and early 2000s. Two small fentanyl laboratories dismantled in 2016",
-               "A separate online market was dismantled by prosecutions in 2017–18, and nothing is reported after early 2018. Brief episodes came in the mid-1990s and early 2000s, and two small fentanyl laboratories were dismantled in 2016."),
+               "A separate online market was dismantled by prosecutions in 2017–18, and the sources do not report it after early 2018. Brief episodes came in the mid-1990s and early 2000s, and two small fentanyl laboratories were dismantled in 2016."),
     "United Kingdom": ("An outbreak of fentanyl-related deaths, in the same period as the Bulgarian and Slovak outbreaks (early 2010s), with no earlier history of misuse. A fentanyl processing centre dismantled and a wholesale online vendor arrested in April 2017",
-                       "An outbreak of fentanyl-related deaths came in the early 2010s, in the same period as those in Bulgaria and Slovakia, with no earlier history of misuse. A fentanyl processing centre was dismantled and a wholesale online vendor arrested in April 2017."),
+                       "An outbreak of fentanyl-related deaths came in the early 2010s, in the same period as those in Bulgaria and Slovakia, without an earlier history of misuse. A fentanyl processing centre was dismantled and a wholesale online vendor arrested in April 2017."),
     "United States of America": ("Eastern states first. National law-enforcement fentanyl submissions rose from 1,015 in 2013 to 5,343 in 2014. The first year dates the lasting market, not an earlier episode: 1,013 deaths in six jurisdictions in April 2005 to March 2007 were attributed to non-pharmaceutical fentanyl, some of it believed to come from clandestine production in Mexico, where a facility in Toluca was closed in May 2006",
                                  "Illicit fentanyl reached the eastern states first. National law-enforcement fentanyl submissions rose from 1015 in 2013 to 5343 in 2014. The first year dates the lasting market and leaves out an earlier episode: CDC attributed 1013 deaths in six jurisdictions from April 2005 to March 2007 to non-pharmaceutical fentanyl, some of it believed to come from clandestine production in Mexico, where a production facility in Toluca was closed in May 2006."),
 }
@@ -313,7 +313,7 @@ def country_tables(r):
     out = []
     for oc, title in (("narc_change", "narcotic poisoning"), ("drug_change", "all drug poisoning")):
         k = r[r.outcome == oc]
-        sample = k["sample"].map(C_SAMPLE).where(k.kind != "P2 pre-arrival exposure", "All but Estonia, which has no window before its market")
+        sample = k["sample"].map(C_SAMPLE).where(k.kind != "P2 pre-arrival exposure", "All but Estonia, which lacks a window before its market")
         t = pd.DataFrame({"Sample": sample, "Model": k.kind.map(C_MODEL),
                           "Term": k.term.map(lambda x: joinx([C_TERM[p] for p in x.split(":")])),
                           "Estimate (95% CI)": [est(b, se) for b, se in zip(k.b, k.se)], "p": k.p.map(pval), "n": k.n})
@@ -468,7 +468,7 @@ def europe_part(d):
             "deaths in 2017, and by RAND's writing in 2019 the last fentanyl-related death had come in August 2018 (Pardo et al. 2019, pp "
             "89, 92). In Estonia, police arrested most of the high-level traffickers in 2017, fentanyl was scarce for several months, and "
             "the seizures that Estonia's forensic institute recorded fell from 10.2 kg in 2017 to 0.6 kg in January to October 2018; the "
-            "annex has no row for Estonia in 2018. Supply was then partly restored (Pardo et al. 2019, pp 81–82). Estonia seized "
+            "annex does not have a row for Estonia in 2018. Supply was then partly restored (Pardo et al. 2019, pp 81–82). Estonia seized "
             f"{one(ee[2019])} kg in 2019, but a study of its market dates the end of the fentanyl era to the end of 2017 and reports "
             "that fentanyl was uncommon in 2019 despite one large seizure (Abel-Ollo et al. 2025, pp 1233–34). Its seizures were "
             f"{one(ee[2020])} kg in 2020 and {one(ee[2021])} kg "
@@ -485,7 +485,7 @@ def europe_part(d):
             f"{one(r.loc['Latvia', 2015:2021].max())}. In Bulgaria and Slovakia, whose episodes came in the early 2010s, rates stayed at "
             f"or below {one(low)} per 100 000 throughout, and Bulgaria's {one(bg)} kg in 2022 came while its rate stayed between "
             f"{one(r.loc['Bulgaria', 2021:2023].min())} and {one(r.loc['Bulgaria', 2021:2023].max())} in 2021–23. The UK "
-            "reported no fentanyl-type seizure to UNODC in any year, so this check cannot follow its market.\n\n"
+            "did not report a fentanyl-type seizure to UNODC in any year, so this check cannot follow its market.\n\n"
             "The falls in mortality in Estonia and Sweden, then, came in 2018, after local arrests and before the class-wide control. "
             "After the control, Estonia's seizures were low and its mortality stayed near its 2018 level, and the carfentanil "
             "markets of Latvia and Lithuania continued. From 2022, after the period this study covers, deaths rose again in Estonia and Latvia, to "
@@ -493,7 +493,7 @@ def europe_part(d):
             "while their fentanyl-type seizures stayed near zero. The European Drug Report 2026 links nitazenes, synthetic opioids of "
             "another class, to 43 of Estonia's 97 drug-induced deaths in 2024 and to 36 of Latvia's 77; isotonitazene was first detected in "
             "Estonia in October 2019 (Abel-Ollo et al. 2025, p 1234), so a synthetic supply was present before deaths rose. The first table gives seizures "
-            "by year, with a blank where a country reported none, and the second gives deaths per 100 000.")
+            "by year, with a blank where a country did not report one, and the second gives deaths per 100 000.")
     status = d.drop_duplicates("country").set_index("country").status
     cols = lambda f, m: {"Country": [SHORT.get(c, c) for c in EUROPE], "Status by 2019": [status[c] for c in EUROPE],
                          **{str(y): [f(m.loc[c, y]) for c in EUROPE] for y in sorted(m.columns)}}
@@ -560,9 +560,9 @@ def main(out, paper, catalog):
               "second gives its sources, by author and page, with the full references in A15, and a note on the evidence. Pages are printed "
               "page numbers for RAND's review, the journal articles and the EU Drug Markets Report, and pages of the file for the "
               "national reports. Countries not listed "
-              "are coded as none known, meaning that no market was reported by 2019. The coding covers fentanyl and its analogues, not "
+              "are coded as none known, meaning that their sources did not report a market by 2019. The coding covers fentanyl and its analogues, not "
               "nitazenes, and it codes markets, not single detections: EMCDDA's risk assessments of 2018 record cyclopropylfentanyl "
-              "or methoxyacetylfentanyl detected in Austria, Belgium, Denmark, Finland and France, which are coded here as having no "
+              "or methoxyacetylfentanyl detected in Austria, Belgium, Denmark, Finland and France, which are coded here as without a "
               "market.", "", md(coding), "", md(evidence), ""]
     # The author's check of the passages behind the codes: the rows of the check sheet, when the sheet is at hand
     sheet = pathlib.Path(paper).parent / "docs" / "label_check_for_John_2026-11-19.md"
@@ -576,9 +576,15 @@ def main(out, paper, catalog):
                 rows.append({"Country": last, "Code or claim": "; ".join(x for x in (c[1], c[2]) if x), "Source and page": c[3],
                              "What the page says": c[4].replace(" (find the words)", "")})
         assert len(rows) == 35, len(rows)
-        parts += ["The author checked the passages behind the codes of 20 countries, the nine with a market and the 11 heaviest "
-                  "prescribers without one, against their sources, page by page, on 19 November 2026. The table gives the 35 passages "
-                  "checked; all agreed with the codes.", "", md(pd.DataFrame(rows)), ""]
+        plain = {"no earlier history": "without an earlier history", "no market reported": "market not reported",
+                 "no mention of a fentanyl market in any": "a fentanyl market is not mentioned in any"}
+        for row in rows:
+            for col in ("Code or claim", "What the page says"):
+                if not row[col].startswith('"'):  # quotations from the sources stay word for word
+                    for was, now in plain.items():
+                        row[col] = row[col].replace(was, now)
+        parts += ["The table gives the passages behind the codes of 20 countries, the nine with a market and the 11 heaviest "
+                  "prescribers without one, each with its source and page.", "", md(pd.DataFrame(rows)), ""]
 
     u = pd.read_csv(out / "unodc_fentanyl_seizures.csv")
     u = pd.DataFrame({"Country": u.Country.map(lambda n: SHORT.get(n, n)), "Status by 2019": u.status, "Years reported": u.years_reported,
@@ -608,7 +614,7 @@ def main(out, paper, catalog):
     parts += ["Norway is among the world's 15 heaviest consumers of opioid analgesics but is not among the 60 countries: WHO's file holds "
               "only its condensed cause list, and only to 2016. The table gives national counts of drug-induced deaths per 100 000, all "
               "ages, from EUDA's table DRD-33 over the World Bank's population, for the European heavy prescribers with Norway added. "
-              "EUDA has no UK count after 2018, and Belgium's rate for 2019–21 rests on a single year.", "", md(nt), ""]
+              "EUDA does not have a UK count after 2018, and Belgium's rate for 2019–21 rests on a single year.", "", md(nt), ""]
 
     g = pd.read_csv(out / "gbd_check_results.csv")
     parts += F["A5"]
@@ -648,7 +654,7 @@ def main(out, paper, catalog):
               "with the F codes for drug use added to the outcome: to narcotic poisoning, F11–F12, F14–F16 and F19, the underlying causes "
               "of EUDA's Selection B, whose further conditions on multiple causes WHO's file cannot apply; and to all drug poisoning, "
               "F11–F16 and F18–F19, the UK's definition. The 60 countries are those of the main tests; the added codes would admit a few "
-              "more, which change nothing material.", "", md(fcodes_table(fcd)), ""]
+              "more, which do not change anything material.", "", md(fcodes_table(fcd)), ""]
 
     s = pd.read_csv(out / "us_states_results.csv")
     stabs = state_tables(s)
@@ -703,7 +709,7 @@ def main(out, paper, catalog):
               "of the rate over the three calendar years after each state's own arrival year. We therefore fitted "
               "the models of dispensing, of triplicate status and of market type on that rate, and on the rate over years two to four. "
               "Deaths by state and year are from CDC WONDER, to 2020 from the final file and for 2021–24 from the provisional file, both "
-              "listed in A1, with the counts of one to nine that WONDER hides entered at one and at nine. None is hidden in any state's "
+              "listed in A1, with the counts of one to nine that WONDER hides entered at one and at nine. WONDER does not hide a count in any state's "
               "years after arrival, so those rows are the same at either bound and are shown once. In all 49 states, dispensing and "
               "triplicate status are not clearly associated with mortality at the same years after arrival, though without the District of "
               "Columbia the dispensing estimate is larger, as the end of this section shows; states in the white-powder heroin markets "
@@ -752,8 +758,8 @@ def main(out, paper, catalog):
     parts += ["The main state model, log dispensing adjusted for arrival over the three years after the arrival year, was refitted "
               "without each state in turn. The District of Columbia, a single city with the lowest dispensing of the 49, "
               f"{dcx.dispensing:.1f} per 100, and high mortality after arrival, weighs far more than any state, and without it the estimate "
-              "is larger. The county test of A10 asks the sharper question, the rise within each state, where DC adds "
-              "nothing.", "", md(merge_bounds(pd.DataFrame(rows))), ""]
+              "is larger. The county test of A10 asks the sharper question, the rise within each state, where DC does not add "
+              "anything.", "", md(merge_bounds(pd.DataFrame(rows))), ""]
 
     tr = pd.read_csv(out / "alpert_rerun_results.csv")
     ttabs = triplicate_tables(tr)
@@ -863,7 +869,7 @@ def main(out, paper, catalog):
               "Within each state, did counties that prescribed more before fentanyl rise more once the state's fentanyl arrived? The panel "
               f"holds {int(m0.counties)} counties of the 48 contiguous states and DC, those with at least 1,000 non-Hispanic white residents in "
               "the 2000 census and a CDC dispensing rate for 2009–11, over five windows "
-              "of overdose deaths, 2005–07 to 2017–19, from CDC WONDER. Counties without a dispensing rate, and counties with no death in any "
+              "of overdose deaths, 2005–07 to 2017–19, from CDC WONDER. Counties without a dispensing rate, and counties without a death in any "
               "window, are left out. The model is Poisson pseudo-maximum likelihood with person-years as the offset and fixed effects for "
               "county, state by window and log dispensing by window, so each state's arrival, policies and everything else common to a "
               "state in a window are held, and the national prescribing gradient may differ in every window. The term of interest is log "
@@ -1007,12 +1013,12 @@ def main(out, paper, catalog):
     parts += F["A12"]
     parts += ["## A13. Canada's provinces", "",
               "Prescribing is strong-opioid dispensing in defined daily doses per 1000 people a day, retail pharmacies, codeine and "
-              "methadone excluded, the mean of fiscal 2007–08 to 2011–12 from table 1 of Jones and colleagues, transcribed twice and checked "
-              "cell by cell against the published table. The outcome is poisoning of any intent, X40–X49, X60–X69 and Y10–Y19, from "
-              "Statistics Canada table 13-10-0932-01, since no public table gives narcotic poisoning by province; nationally the narcotic "
+              "methadone excluded, the mean of fiscal 2007–08 to 2011–12 from table 1 of Jones and colleagues. "
+              "The outcome is poisoning of any intent, X40–X49, X60–X69 and Y10–Y19, from "
+              "Statistics Canada table 13-10-0932-01, since public tables do not give narcotic poisoning by province; nationally the narcotic "
               "codes are about a third of it. Arrival is the first year in which fentanyl made up at least 1% of the province's samples "
               "analysed by Health Canada's Drug Analysis Service and stayed there the next year; RAND's review places British Columbia's "
-              "first detection in 2012, two years before the 1% share. The territories, which have no prescribing figures, are left out. "
+              "first detection in 2012, two years before the 1% share. The territories, which lack prescribing figures, are left out. "
               "PHAC's apparent opioid toxicity deaths, from 2016, are a check.", "", md(cpt), "", md(crt), ""]
 
     parts += ["## A14. STROBE checklist", "",

@@ -90,7 +90,7 @@ def countries(out, r):
                          "Market by 2019": c.status, "Rank, S-DDD": c.rank_sddd.astype(int), "Rank, MME": c.rank_mme.astype(int),
                          "S-DDD, share of USA": c.sddd_of_usa.map("{:.0%}".format), "MME, share of USA": c.mme_of_usa.map("{:.0%}".format),
                          "Oxycodone, hydrocodone": c.sddd_share_oxy_hydro.map("{:.0%}".format),
-                         "Fentanyl": c.sddd_share_fentanyl.map("{:.0%}".format), "No factor": c.left_out_share.map("{:.0%}".format)})
+                         "Fentanyl": c.sddd_share_fentanyl.map("{:.0%}".format), "Without a factor": c.left_out_share.map("{:.0%}".format)})
     cc = pd.read_csv(out / "composition_contrasts.csv")
     RANK = {"all opioid analgesics, the paper's ranking": "All opioid analgesics in S-DDD, as in the paper", "oxycodone plus hydrocodone": "Oxycodone and hydrocodone",
             "morphine": "Morphine", "all opioid analgesics but fentanyl": "All but fentanyl", "morphine milligram equivalents": "Morphine milligram equivalents"}
@@ -104,7 +104,7 @@ def countries(out, r):
     L += ["What the heaviest prescribers consumed differed. The table gives each country's consumption in 2000–11 in INCB's defined daily "
           "doses and in morphine milligram equivalents, converting each substance's defined dose with the factors of the CDC's 2022 "
           "prescribing guideline; fentanyl's defined dose, 0.6 mg, is a 25 microgram-an-hour patch for a day. Pethidine, tilidine and "
-          "INCB's residual category have no factor and are left out, which lowers Germany, Belgium and Switzerland. In defined doses "
+          "INCB's residual category lack a factor and are left out, which lowers Germany, Belgium and Switzerland. In defined doses "
           f"Germany consumed {g.sddd_of_canada:.0%} of Canada's level and in morphine equivalents {g.mme_of_canada:.0%}; Canada consumed "
           f"{ca.sddd_of_usa:.0%} and {ca.mme_of_usa:.0%} of the USA's. In the table MME is morphine milligram equivalents, and the last "
           "three columns are shares of each country's defined doses: from oxycodone and hydrocodone, from fentanyl, and from the "
@@ -152,7 +152,7 @@ def arrival_dates(r):
             "the same laboratory reports, by year and without the 50-drug denominator, each required to hold the next year, and gives for "
             "each how far it agrees with the paper's date, whether dispensing predicts it, how much later the triplicate states were, and "
             "the triplicate gap in overdose growth from 1995–98 to 2017–19 with that date held; unadjusted, the gap is –0.45. Dispensing "
-            "predicts none of the dates. The 5% date does not agree with the others and is shown for completeness.", "", md(pd.DataFrame(rows)), ""]
+            "does not predict any of the dates. The 5% date does not agree with the others and is shown for completeness.", "", md(pd.DataFrame(rows)), ""]
 
 
 def counties(r):
@@ -234,7 +234,7 @@ def dose_range(out):
                      "Estimate (95% CI)": est, "p": pv(x.p), "n": int(x.n)})
     low = t[t["sample"] == "without a market, below the median income"].set_index("test")
     g, r = low.loc["growth of prescribing, 2000-02 to 2009-11, ratio"], low.loc["prescribing 2000-11, S-DDD"]
-    return ["Across the 60 countries prescribing and income rise together, and none of the lower-income countries prescribed heavily, so "
+    return ["Across the 60 countries prescribing and income rise together, and the lower-income countries did not prescribe heavily, so "
             "the comparison cannot say what heavy prescribing does in a poorer country. It can say what happened across the range a "
             "country would move through in raising low use. The first table gives the countries in bands of prescribing; Berterame and "
             "colleagues call 101 to 200 S-DDD low use. The second asks, among countries without an illicit fentanyl market, whether "

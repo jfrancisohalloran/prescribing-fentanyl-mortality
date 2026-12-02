@@ -34,12 +34,12 @@ def main(out, paper):
         rows.append(f"| {r.country.replace('United States of America', 'USA').replace('China, Hong Kong SAR', 'Hong Kong')} | {status} | {fmt(r.first_seen)} | {fmt(r.at_scale)} | "
                     f"{(r['product'] if isinstance(r['product'], str) else '')} | {'' if sz.empty else f'{sz.iloc[0]:,.0f}'} | "
                     f"{'' if tt.empty else int(tt['rank'].iloc[0])} | {'' if tt.empty else f'{tt.narc_1921.iloc[0]:.2f}'} |")
-    t1 = ("**Table 1: Illicit fentanyl markets by country, 2019.** Countries other than these are coded as having no illicit fentanyl market known. "
+    t1 = ("**Table 1: Illicit fentanyl markets by country, 2019.** Other countries are coded as without a known illicit fentanyl market. "
           "Sources for each code are in the appendix. The first year dates a lasting market; earlier episodes, such as the USA's in 2005–07 "
           "and Sweden's in the 1990s and early 2000s, are noted there. Sweden's market ended in 2018. The alternative coding counts Lithuania as an established market. Seizure rates are calculated from UNODC's World Drug Report statistical annex^17^ and "
           "death rates from the WHO Mortality Database;^11^ prescribing ranks are from INCB's technical reports.^10^ "
           "Transit-only countries count as supply only in a sensitivity analysis. A blank cell "
-          "means that no seizure was reported or that the country lacks WHO mortality data.\n\n" + "\n".join(rows))
+          "means that the country did not report a seizure or lacks WHO mortality data.\n\n" + "\n".join(rows))
 
     r = pd.read_csv(out / "tests_results.csv")
     us = pd.read_csv(out / "us_states_results.csv"); us = us[us.bound == 5]
