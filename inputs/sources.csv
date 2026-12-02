@@ -1,5 +1,6 @@
 dataset,retrieved
 acs_county_2012,2026-11-07
+dea_dmp,"2026-11-01; 2026-11-20, folder 20261120"
 eu_network_sources,2026-11-01
 health_canada_das,2026-11-01
 other_settings,2026-11-01
@@ -19,3 +20,4 @@ euda_edr_pages,2026-11-09
 wonder_state_year_t404,2026-11-12
 wonder_state_year_t404_2018_2024,2026-11-13; 2025 added 2026-11-24
 wonder_state_year_t401_t402,2026-11-27
+galenianos_gavazza_2017_stride,2026-12-02

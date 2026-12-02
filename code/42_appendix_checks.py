@@ -2,7 +2,7 @@
 places each block at the end of the appendix section it belongs to. No number is retyped: every cell comes from an output file.
 
 Outputs read: further_checks.csv, scotland_who.csv, composition_mme.csv, composition_contrasts.csv, heroin_rx_deaths.csv and the
-three dose_range files of code/43.
+three dose_range files of code/43, and the three stride files of code/44.
 """
 import math
 import pathlib
@@ -264,8 +264,75 @@ def distress_counties(out):
             "distress was greater.", "", md(pd.DataFrame(rows)), ""]
 
 
+def stride(out):
+    c = pd.read_csv(out / "stride_codes.csv").set_index("family")
+    mk = pd.read_csv(out / "stride_market.csv")
+    fe = pd.read_csv(out / "stride_fentanyl.csv")
+    READ = {"SA": "South America", "MEX": "Mexico", "SWA": "Southwest Asia", "SEA": "Southeast Asia"}
+    CODE = {"SA": "SA", "MEX": "HMM, HMT, HMP", "SWA": "HWA, HWB, HWC, HWS", "SEA": "HE3, HE4, HES"}
+    t1 = pd.DataFrame([{"Codes": CODE[f], "Read as": READ[f], "Share of exhibits, STRIDE": f"{c.loc[f, 'share_stride']:.0%}",
+                        "Share, DEA reports": f"{c.loc[f, 'share_reports']:.0%}", "Spearman with that origin": f"{c.loc[f, 'rho_' + f]:.2f}",
+                        "Highest Spearman with another origin": f"{max(c.loc[f, 'rho_' + g] for g in READ if g != f):.2f}".replace("-", "–")}
+                       for f in READ])
+    first = c.iloc[0]
+    one_m = lambda q, model, term: mk[(mk.question == q) & (mk.model == model) & (mk.term == term)].iloc[0]
+    cov = mk[mk.question == "coverage"].iloc[0]
+    wp, nw = (mk[(mk.question == "coding") & (mk.model == f"median South American share, white-powder coding {w}")].iloc[0] for w in (1, 0))
+    rho_c, rho_d = one_m("coding", "Spearman sa_share with white", "rho"), one_m("dispensing", "Spearman lrx with sa_share", "rho")
+    PLAIN = {"white": "White-powder coding", "sa_share": "South American share, 2000–07", "lrx": "Log dispensing, 2009–11",
+             "lp_rel": "Price per pure gram, 2000–07, log, against the year's median", "pur_rel": "Purity, 2000–07, against the year's median"}
+    rows = []
+    for x in mk[mk.question.isin(["after arrival", "after arrival, without DC", "heroin deaths before arrival"])].itertuples():
+        held = [PLAIN[v.strip()] for v in x.model.split("~")[1].split("+") if v.strip() not in ("za", x.term)]
+        out_ = "Log heroin deaths, three years before arrival" if x.question.startswith("heroin") else "Log synthetic-opioid rate, three years after arrival"
+        rows.append({"Outcome": out_, "States": f"{int(x.n)}, without DC" if x.question.endswith("without DC") else int(x.n), "Term": PLAIN[x.term],
+                     "Held": "; ".join(["arrival date"] * ("za" in x.model) + [h[0].lower() + h[1:] for h in held]) or "nothing",
+                     "Estimate (95% CI)": ci(x.b, x.lo, x.hi), "p": pv(x.p)})
+    t2 = pd.DataFrame(rows)
+    g = lambda q, model: fe[(fe.question == q) & (fe.model == model)].iloc[0]
+    n_all, share_h = g("records", "exhibits with fentanyl as a secondary drug"), g("records", "share whose primary drug is heroin")
+    rows = []
+    for q in ("2006", "2005-07"):
+        reach, wpw = g(q, "states reached"), g(q, "of them white-powder")
+        disp, arr = g(q, "dispensing 2009-11 per 100, median reached against not"), g(q, "arrival date, median reached against not")
+        rank = g(q, "dispensing rank among the 49, median of the states reached")
+        rows.append({"Years": q.replace("-", "–"), "States reached": f"{int(reach.value)}: {reach.note}", "White-powder": f"{int(wpw.value)}",
+                     "Dispensing per 100, reached against others (p)": f"{disp.value:.0f} against {disp.other:.0f} ({pv(disp.p)})",
+                     "Median dispensing rank of 49": f"{rank.value:.0f}",
+                     "Arrival, reached against others (p)": f"{arr.value:.2f} against {arr.other:.2f} ({pv(arr.p)})"})
+    t3 = pd.DataFrame(rows)
+    after = g("2005-07", "synthetic-opioid rate after arrival, dispensing and arrival held: reached")
+    by = dict((int(a), int(b)) for a, b in (p.split() for p in n_all.note.replace("by year: ", "").split(", ")))
+    early = sum(v for k, v in by.items() if k < 2000)
+    years = (f"{early} of them in {min(by)}–{str(max(k for k in by if k < 2000))[2:]}, then {by.get(2005, 0)} in 2005, "
+             f"{by.get(2006, 0)} in 2006 and {by.get(2007, 0)} in 2007")
+    return ["Heroin markets before fentanyl, from DEA's exhibit records. DEA's System to Retrieve Information from Drug Evidence "
+            "(STRIDE) records drug exhibits that DEA and other agencies bought or seized, with the city, the date and the laboratory's "
+            "results; Galenianos and Gavazza deposited the records for 1981–2007 with their study of retail drug markets, and we "
+            "aggregate them by state. STRIDE records enforcement and is not a sample of the drugs sold. Heroin exhibits carry a code "
+            "for the source region whose chemical signature they match, and the deposit gives the codes without a legend. We read the "
+            "codes against DEA's Domestic Monitor Program reports, which name each origin in words. Of the program's "
+            f"{int(first.dmp_exhibits):,} exhibits in STRIDE, {int(first.dmp_coded):,} carry a code; over {int(first.city_years)} "
+            f"cities and years in {first.years.replace(' ', ', ')}, with five or more classified exhibits on each side, each code family "
+            "matches one origin in the reports, as the first table shows. Codes HUN and INS, and the reports' unknown and inconclusive "
+            "exhibits, are left out as unclassified.", "", md(t1), "",
+            "With the codes read, the share of origin-coded heroin exhibits of South American origin in 2000–07 measures each state's "
+            f"white-powder market directly, for the {int(cov.b)} states with ten or more such exhibits. The share was a median "
+            f"{wp.b:.2f} in the states the paper codes as white-powder markets and {nw.b:.2f} in the others (Spearman "
+            f"{rho_c.b:.2f}), and it was unrelated to dispensing in 2009–11 (Spearman {format(rho_d.b, '.2f').replace('-', '–')}). "
+            "Price per pure gram and purity "
+            f"come from DEA's heroin purchases in the {int(cov.lo)} states with 20 or more, each against its year's national median. "
+            "The table relates each measure to the synthetic-opioid rate over the three years after arrival, and the South American "
+            "share to heroin deaths before arrival. Each model is a linear regression with robust standard errors.", "", md(t2), "",
+            f"Fentanyl appears as a secondary drug in {int(n_all.value)} exhibits, {years}; {share_h.value:.0%} of all of them are "
+            "heroin. The exhibits of 2005–07 coincide with the episode CDC reported for April 2005 to March 2007 (CDC 2008; appendix "
+            "A3). The table compares the states the episode reached with the other states. With dispensing and arrival held, the "
+            "synthetic-opioid rate over the three years after arrival in the states reached in 2005–07 was "
+            f"{ci(after.value, after.lo, after.hi)} on the log scale.", "", md(t3), ""]
+
+
 def sections(out):
     out = pathlib.Path(out)
     r = pd.read_csv(out / "further_checks.csv", dtype={"item": str})
-    return {"A5": scotland(out), "A7": countries(out, r) + dose_range(out), "A8": states_absolute(r), "A9": arrival_dates(r),
+    return {"A5": scotland(out), "A7": countries(out, r) + dose_range(out), "A8": states_absolute(r) + stride(out), "A9": arrival_dates(r),
             "A10": counties(r) + distress_counties(out), "A12": heroin(out)}

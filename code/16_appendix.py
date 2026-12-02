@@ -18,7 +18,7 @@ import pandas as pd
 DATASETS = ["incb_narcotic_drugs", "who_mortality_db", "worldbank_population", "worldbank_gdp_per_capita", "euda_drd", "unodc_wdr_seizures",
             "euda_edr_pages", "reitox_national_reports", "ihme_gbd", "health_canada_das", "wonder_pooled", "wonder_cvd_drug", "wonder_state_year_t404", "wonder_state_year_t404_2018_2024", "wonder_state_year_t401_t402", "nflis_dqs_heroin", "dea_arcos_retail", "acs_county_2012", "other_settings",
             "eu_network_sources", "arcos_county", "wonder_county_year", "teds_a", "euda_statsbulletin_2023", "statcan_deaths_cause",
-            "statcan_population", "canada_province_prescribing", "indiana_isp_lab_submissions"]
+            "statcan_population", "canada_province_prescribing", "indiana_isp_lab_submissions", "galenianos_gavazza_2017_stride", "dea_dmp"]
 SHORT = {"United States of America": "USA", "United Kingdom": "UK", "China, Hong Kong SAR": "Hong Kong", "Netherlands (Kingdom of the)": "Netherlands"}
 
 
@@ -79,6 +79,9 @@ PLAIN_SOURCES = {  # A1: what each dataset is, in plain words; the retrieval dat
                                     "Centers for Disease Control and Prevention"),
     "nflis_dqs_heroin": ("National Forensic Laboratory Information System: heroin reports by state and half-year, 2010–26",
                          "US Drug Enforcement Administration"),
+    "galenianos_gavazza_2017_stride": ("DEA System to Retrieve Information from Drug Evidence (STRIDE) records, 1981–2007, from Galenianos and Gavazza's replication package, under CC BY 4.0; aggregated by state here",
+                                       "Drug Enforcement Administration; Galenianos and Gavazza, American Economic Association"),
+    "dea_dmp": ("Domestic Monitor Program reports: city results by heroin source area, 1992–93 and 1999–2003", "Drug Enforcement Administration"),
     "indiana_isp_lab_submissions": ("Drug submissions to Indiana State Police laboratories, 2007 to March 2021",
                                     "Indiana State Police, on the Indiana Data Hub"),
     "canada_province_prescribing": ("Strong-opioid dispensing by province, fiscal 2007–08 to 2016–17, table 1 of Jones, Kurdyak and Fischer 2020",
@@ -89,6 +92,7 @@ PLAIN_SOURCES = {  # A1: what each dataset is, in plain words; the retrieval dat
 def retrieved(text):
     """'2026-11-06 (2006-2015); 2026-11-10 (2016-2023)' -> '2006–15 on 2026-11-06; 2016–23 on 2026-11-10'."""
     text = re.sub(r";\s*copied to [^;]*", "", text)  # where a copy sits is a working note, not a retrieval date
+    text = re.sub(r",?\s*folder \d{8}", "", text)  # so is the folder a file sits in
     return re.sub(r"(\d{4}-\d{2}-\d{2}) \((\d{4})-(\d{4})\)", lambda m: f"{m.group(2)}–{m.group(3)[2:]} on {m.group(1)}", text)
 
 
@@ -200,6 +204,8 @@ NOTES = {
 
 # Source keys in the supply coding, as cited in the appendix, and the full references they stand for (A11).
 SOURCES = {
+    "GalenianosGavazza2020": ("Galenianos and Gavazza 2020", "Galenianos M, Gavazza A. Replication data for: A structural model of the retail market for illicit drugs. Ann Arbor, MI: Inter-university Consortium for Political and Social Research, 2020 (openICPSR project 113059, version 2; https://doi.org/10.3886/E113059V2). Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The article is Galenianos M, Gavazza A. *Am Econ Rev* 2017; **107:** 858–96."),
+    "DEADMP": ("DEA Domestic Monitor Program reports", "Drug Enforcement Administration. Domestic Monitor Program, third quarter 1992 (NCJ 146181) and 1993 annual summary (NCJ 152435); Domestic Monitor Program 1999–2000 results (DEA-02025), September 2002; 2001, 2002 and 2003 Domestic Monitor Program, heroin (DEA-03023, June 2003; DEA-03057, October 2003; DEA-04064, February 2005). Washington, DC: DEA."),
     "Pardo2019": ("Pardo et al. 2019", "Pardo B, Taylor J, Caulkins JP, Kilmer B, Reuter P, Stein BD. The future of fentanyl and other synthetic opioids. Santa Monica, CA: RAND Corporation, 2019."),
     "Mounteney2015": ("Mounteney et al. 2015", "Mounteney J, Giraudon I, Denissov G, Griffiths P. Fentanyls: are we missing the signs? Highly potent and on the rise in Europe. *Int J Drug Policy* 2015; **26:** 626–31."),
     "EDMR2019": ("EU Drug Markets Report 2019", "European Monitoring Centre for Drugs and Drug Addiction, Europol. EU Drug Markets Report 2019. Luxembourg: Publications Office of the European Union, 2019."),
@@ -226,7 +232,8 @@ SOURCES = {
     "EDR2025": ("European Drug Report 2025", "European Union Drugs Agency. European Drug Report 2025: trends and developments. Heroin and other opioids. Lisbon: EUDA, 2025. https://www.euda.europa.eu/publications/european-drug-report/2025/heroin-and-other-opioids_en (accessed Nov 9, 2026)."),
     "EDR2026": ("European Drug Report 2026", "European Union Drugs Agency. European Drug Report 2026: trends and developments. Drug-induced deaths. Lisbon: EUDA, 2026. https://www.euda.europa.eu/publications/european-drug-report/2026/drug-induced-deaths_en (accessed Nov 9, 2026)."),
 }
-A4_SOURCES = ["EDR2025", "EDR2026", "Pardo2019", "AbelOllo2025", "RACyclopropyl2018", "RAMethoxyacetyl2018"]  # the last two in A3's opening
+A4_SOURCES = ["EDR2025", "EDR2026", "Pardo2019", "AbelOllo2025", "RACyclopropyl2018", "RAMethoxyacetyl2018",  # the last two in A3's opening
+              "GalenianosGavazza2020", "DEADMP", "CDC2008"]  # the STRIDE check in A8
 KEY = re.compile(r"(" + "|".join(re.escape(k) for k in sorted(SOURCES, key=len, reverse=True)) + r")")
 
 
@@ -517,7 +524,7 @@ def main(out, paper, catalog):
              "This appendix gives the sources of the data (A1), the check on the extraction of INCB's tables (A2), illicit fentanyl supply by "
              "country with the evidence for each code (A3), the seizure check on that coding, with Europe's markets after China's class-wide "
              "control of 2019 (A4), the national-count check on WHO's death counts (A5), the check on GBD's modelled estimates (A6), and every model we fitted, with its estimate: for countries (A7), for US "
-             "states, with three further checks, on distress, on the coding of drug deaths and on the years since arrival (A8), and for the triplicate comparison (A9), and four further tests: within states across counties (A10), "
+             "states, with four further checks, on distress, on the coding of drug deaths, on the years since arrival and on heroin markets before fentanyl from DEA's exhibit records (A8), and for the triplicate comparison (A9), and four further tests: within states across counties (A10), "
              "negative-control outcomes (A11), the population at risk (A12) and Canada's provinces (A13). A14 "
              "is the STROBE checklist, and A15 lists the sources cited here. The code "
              "that produces every table is public at https://github.com/jfrancisohalloran/prescribing-fentanyl-mortality and archived at https://doi.org/10.5281/zenodo.24409907.", ""]

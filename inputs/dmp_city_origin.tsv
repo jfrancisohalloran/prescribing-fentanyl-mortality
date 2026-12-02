@@ -1,0 +1,1411 @@
+year	city	origin	n_samples
+1999	Atlanta	SEA Heroin	9
+1999	Baltimore	SEA Heroin	2
+1999	Chicago	SEA Heroin	6
+1999	Dallas	SEA Heroin	1
+1999	Detroit	SEA Heroin	3
+1999	Newark	SEA Heroin	1
+1999	Washington, DC	SEA Heroin	4
+1999	[printed total row]	SEA Heroin	26
+1999	Atlanta	SWA Heroin	1
+1999	Chicago	SWA Heroin	1
+1999	Detroit	SWA Heroin	4
+1999	Philadelphia	SWA Heroin	1
+1999	Washington, DC	SWA Heroin	2
+1999	[printed total row]	SWA Heroin	9
+1999	Atlanta	MEX Heroin	1
+1999	Dallas	MEX Heroin	29
+1999	Denver	MEX Heroin	22
+1999	El Paso	MEX Heroin	6
+1999	Houston	MEX Heroin	35
+1999	Los Angeles	MEX Heroin	19
+1999	Miami	MEX Heroin	5
+1999	Phoenix	MEX Heroin	38
+1999	San Diego	MEX Heroin	30
+1999	San Francisco	MEX Heroin	36
+1999	Seattle	MEX Heroin	33
+1999	St. Louis	MEX Heroin	33
+1999	[printed total row]	MEX Heroin	287
+1999	Atlanta	SA Heroin	7
+1999	Baltimore	SA Heroin	33
+1999	Boston	SA Heroin	25
+1999	Chicago	SA Heroin	14
+1999	Detroit	SA Heroin	20
+1999	Houston	SA Heroin	2
+1999	Miami	SA Heroin	18
+1999	New Orleans	SA Heroin	14
+1999	New York	SA Heroin	49
+1999	Newark	SA Heroin	29
+1999	Orlando	SA Heroin	17
+1999	Philadelphia	SA Heroin	33
+1999	Phoenix	SA Heroin	1
+1999	San Juan	SA Heroin	25
+1999	Washington, DC	SA Heroin	20
+1999	[printed total row]	SA Heroin	307
+1999	Atlanta	UNKN Heroin	3
+1999	Baltimore	UNKN Heroin	4
+1999	Boston	UNKN Heroin	1
+1999	Chicago	UNKN Heroin	8
+1999	Dallas	UNKN Heroin	5
+1999	Denver	UNKN Heroin	5
+1999	Detroit	UNKN Heroin	3
+1999	Houston	UNKN Heroin	2
+1999	Los Angeles	UNKN Heroin	7
+1999	Miami	UNKN Heroin	6
+1999	New Orleans	UNKN Heroin	4
+1999	New York	UNKN Heroin	2
+1999	Newark	UNKN Heroin	4
+1999	Orlando	UNKN Heroin	1
+1999	Philadelphia	UNKN Heroin	5
+1999	Phoenix	UNKN Heroin	1
+1999	San Diego	UNKN Heroin	1
+1999	San Francisco	UNKN Heroin	1
+1999	San Juan	UNKN Heroin	4
+1999	Seattle	UNKN Heroin	3
+1999	St. Louis	UNKN Heroin	3
+1999	Washington, DC	UNKN Heroin	1
+1999	[printed total row]	UNKN Heroin	74
+2000	Atlanta	SEA Heroin	1
+2000	Baltimore	SEA Heroin	1
+2000	Chicago	SEA Heroin	1
+2000	Detroit	SEA Heroin	1
+2000	Washington, DC	SEA Heroin	1
+2000	[printed total row]	SEA Heroin	5
+2000	Atlanta	SWA Heroin	5
+2000	Baltimore	SWA Heroin	1
+2000	Chicago	SWA Heroin	5
+2000	Detroit	SWA Heroin	5
+2000	Miami	SWA Heroin	1
+2000	New York	SWA Heroin	3
+2000	Newark	SWA Heroin	1
+2000	Washington, DC	SWA Heroin	5
+2000	[printed total row]	SWA Heroin	26
+2000	Dallas	MEX Heroin	23
+2000	Denver	MEX Heroin	36
+2000	El Paso	MEX Heroin	9
+2000	Houston	MEX Heroin	34
+2000	Los Angeles	MEX Heroin	33
+2000	New Orleans	MEX Heroin	1
+2000	Phoenix	MEX Heroin	26
+2000	San Diego	MEX Heroin	41
+2000	San Francisco	MEX Heroin	34
+2000	Seattle	MEX Heroin	28
+2000	St. Louis	MEX Heroin	28
+2000	Washington, DC	MEX Heroin	1
+2000	[printed total row]	MEX Heroin	294
+2000	Atlanta	SA Heroin	20
+2000	Baltimore	SA Heroin	27
+2000	Boston	SA Heroin	29
+2000	Chicago	SA Heroin	22
+2000	Detroit	SA Heroin	22
+2000	Los Angeles	SA Heroin	1
+2000	Miami	SA Heroin	24
+2000	New Orleans	SA Heroin	23
+2000	New York	SA Heroin	39
+2000	Newark	SA Heroin	34
+2000	Orlando	SA Heroin	21
+2000	Philadelphia	SA Heroin	39
+2000	San Juan	SA Heroin	38
+2000	Washington, DC	SA Heroin	16
+2000	[printed total row]	SA Heroin	355
+2000	Atlanta	UNKN Heroin	3
+2000	Baltimore	UNKN Heroin	3
+2000	Boston	UNKN Heroin	1
+2000	Chicago	UNKN Heroin	6
+2000	Dallas	UNKN Heroin	2
+2000	Denver	UNKN Heroin	1
+2000	Detroit	UNKN Heroin	6
+2000	El Paso	UNKN Heroin	2
+2000	Miami	UNKN Heroin	5
+2000	New Orleans	UNKN Heroin	9
+2000	New York	UNKN Heroin	4
+2000	Newark	UNKN Heroin	4
+2000	Orlando	UNKN Heroin	12
+2000	Philadelphia	UNKN Heroin	1
+2000	Phoenix	UNKN Heroin	1
+2000	San Francisco	UNKN Heroin	1
+2000	San Juan	UNKN Heroin	2
+2000	Seattle	UNKN Heroin	1
+2000	St. Louis	UNKN Heroin	1
+2000	Washington, DC	UNKN Heroin	4
+2000	[printed total row]	UNKN Heroin	69
+2000	Baltimore	Southeast Asian Heroin	2
+2000	Chicago	Southeast Asian Heroin	1
+2000	Detroit	Southeast Asian Heroin	1
+2000	Washington, DC	Southeast Asian Heroin	1
+2000	[printed total row]	Southeast Asian Heroin	5
+2000	Atlanta	Southwest Asian Heroin	4
+2000	Baltimore	Southwest Asian Heroin	1
+2000	Chicago	Southwest Asian Heroin	5
+2000	Detroit	Southwest Asian Heroin	6
+2000	Miami	Southwest Asian Heroin	1
+2000	New York	Southwest Asian Heroin	3
+2000	Newark	Southwest Asian Heroin	1
+2000	Washington, DC	Southwest Asian Heroin	5
+2000	[printed total row]	Southwest Asian Heroin	26
+2000	Atlanta	South American Heroin	20
+2000	Baltimore	South American Heroin	23
+2000	Boston	South American Heroin	31
+2000	Chicago	South American Heroin	23
+2000	Detroit	South American Heroin	23
+2000	Los Angeles	South American Heroin	1
+2000	Miami	South American Heroin	25
+2000	New Orleans	South American Heroin	23
+2000	New York	South American Heroin	41
+2000	Newark	South American Heroin	31
+2000	Orlando	South American Heroin	20
+2000	Philadelphia	South American Heroin	39
+2000	San Juan	South American Heroin	37
+2000	Washington, DC	South American Heroin	18
+2000	[printed total row]	South American Heroin	355
+2000	Dallas	Mexican Heroin	24
+2000	Denver	Mexican Heroin	35
+2000	El Paso	Mexican Heroin	9
+2000	Houston	Mexican Heroin	30
+2000	Los Angeles	Mexican Heroin	35
+2000	New Orleans	Mexican Heroin	1
+2000	Phoenix	Mexican Heroin	27
+2000	San Diego	Mexican Heroin	39
+2000	San Francisco	Mexican Heroin	30
+2000	Seattle	Mexican Heroin	27
+2000	St. Louis	Mexican Heroin	28
+2000	Washington, DC	Mexican Heroin	1
+2000	[printed total row]	Mexican Heroin	286
+2001	Chicago	Southeast Asian Heroin	2
+2001	Dallas	Southeast Asian Heroin	5
+2001	[printed total row]	Southeast Asian Heroin	7
+2001	Atlanta	Southwest Asian Heroin	1
+2001	Baltimore	Southwest Asian Heroin	6
+2001	Chicago	Southwest Asian Heroin	7
+2001	Detroit	Southwest Asian Heroin	3
+2001	New Orleans	Southwest Asian Heroin	1
+2001	Washington, DC	Southwest Asian Heroin	11
+2001	[printed total row]	Southwest Asian Heroin	29
+2001	Atlanta	South American Heroin	27
+2001	Baltimore	South American Heroin	22
+2001	Boston	South American Heroin	30
+2001	Chicago	South American Heroin	16
+2001	Dallas	South American Heroin	1
+2001	Detroit	South American Heroin	12
+2001	Houston	South American Heroin	1
+2001	Miami	South American Heroin	32
+2001	New Orleans	South American Heroin	28
+2001	New York	South American Heroin	49
+2001	Newark	South American Heroin	43
+2001	Orlando	South American Heroin	38
+2001	Philadelphia	South American Heroin	37
+2001	San Juan	South American Heroin	36
+2001	Washington, DC	South American Heroin	14
+2001	[printed total row]	South American Heroin	386
+2001	Dallas	Mexican Heroin	37
+2001	Denver	Mexican Heroin	35
+2001	El Paso	Mexican Heroin	16
+2001	Houston	Mexican Heroin	38
+2001	Los Angeles	Mexican Heroin	30
+2001	New York	Mexican Heroin	2
+2001	Newark	Mexican Heroin	1
+2001	Phoenix	Mexican Heroin	36
+2001	San Diego	Mexican Heroin	40
+2001	San Francisco	Mexican Heroin	36
+2001	Seattle	Mexican Heroin	30
+2001	St. Louis	Mexican Heroin	42
+2001	Washington, DC	Mexican Heroin	1
+2001	[printed total row]	Mexican Heroin	344
+2002	Atlanta	Southeast Asian Heroin	1
+2002	Chicago	Southeast Asian Heroin	4
+2002	Dallas	Southeast Asian Heroin	4
+2002	Washington, DC	Southeast Asian Heroin	1
+2002	[printed total row]	Southeast Asian Heroin	10
+2002	Atlanta	Southwest Asian Heroin	4
+2002	Baltimore	Southwest Asian Heroin	2
+2002	Chicago	Southwest Asian Heroin	4
+2002	Detroit	Southwest Asian Heroin	4
+2002	New Orleans	Southwest Asian Heroin	1
+2002	New York	Southwest Asian Heroin	1
+2002	Washington, DC	Southwest Asian Heroin	6
+2002	[printed total row]	Southwest Asian Heroin	22
+2002	Atlanta	South American Heroin	29
+2002	Baltimore	South American Heroin	24
+2002	Boston	South American Heroin	27
+2002	Chicago	South American Heroin	19
+2002	Detroit	South American Heroin	12
+2002	Miami	South American Heroin	29
+2002	New Orleans	South American Heroin	22
+2002	New York	South American Heroin	60
+2002	Newark	South American Heroin	27
+2002	Orlando	South American Heroin	29
+2002	Philadelphia	South American Heroin	24
+2002	San Juan	South American Heroin	27
+2002	Washington, DC	South American Heroin	12
+2002	[printed total row]	South American Heroin	341
+2002	Dallas	Mexican Heroin	29
+2002	Denver	Mexican Heroin	23
+2002	El Paso	Mexican Heroin	7
+2002	Houston	Mexican Heroin	39
+2002	Los Angeles	Mexican Heroin	28
+2002	Phoenix	Mexican Heroin	29
+2002	San Diego	Mexican Heroin	30
+2002	San Francisco	Mexican Heroin	22
+2002	Seattle	Mexican Heroin	16
+2002	St. Louis	Mexican Heroin	18
+2002	[printed total row]	Mexican Heroin	241
+2001	Chicago	Southeast Asian Heroin	2
+2001	Dallas	Southeast Asian Heroin	5
+2001	[printed total row]	Southeast Asian Heroin	7
+2001	Atlanta	Southwest Asian Heroin	1
+2001	Baltimore	Southwest Asian Heroin	6
+2001	Chicago	Southwest Asian Heroin	8
+2001	Detroit	Southwest Asian Heroin	3
+2001	New Orleans	Southwest Asian Heroin	1
+2001	Washington, DC	Southwest Asian Heroin	11
+2001	[printed total row]	Southwest Asian Heroin	30
+2001	Atlanta	South American Heroin	27
+2001	Baltimore	South American Heroin	25
+2001	Boston	South American Heroin	30
+2001	Chicago	South American Heroin	17
+2001	Dallas	South American Heroin	1
+2001	Detroit	South American Heroin	12
+2001	Houston	South American Heroin	1
+2001	Miami	South American Heroin	32
+2001	New Orleans	South American Heroin	28
+2001	New York	South American Heroin	49
+2001	Newark	South American Heroin	43
+2001	Orlando	South American Heroin	38
+2001	Philadelphia	South American Heroin	37
+2001	San Juan	South American Heroin	36
+2001	Washington, DC	South American Heroin	14
+2001	[printed total row]	South American Heroin	390
+2001	Dallas	Mexican Heroin	37
+2001	Denver	Mexican Heroin	35
+2001	El Paso	Mexican Heroin	16
+2001	Houston	Mexican Heroin	38
+2001	Los Angeles	Mexican Heroin	30
+2001	New York	Mexican Heroin	2
+2001	Newark	Mexican Heroin	1
+2001	Phoenix	Mexican Heroin	36
+2001	San Diego	Mexican Heroin	40
+2001	San Francisco	Mexican Heroin	36
+2001	Seattle	Mexican Heroin	30
+2001	St. Louis	Mexican Heroin	42
+2001	Washington, DC	Mexican Heroin	1
+2001	[printed total row]	Mexican Heroin	344
+2002	Atlanta	Southeast Asian Heroin	1
+2002	Chicago	Southeast Asian Heroin	4
+2002	Dallas	Southeast Asian Heroin	4
+2002	Washington, DC	Southeast Asian Heroin	1
+2002	[printed total row]	Southeast Asian Heroin	10
+2002	Atlanta	Southwest Asian Heroin	4
+2002	Baltimore	Southwest Asian Heroin	2
+2002	Chicago	Southwest Asian Heroin	4
+2002	Detroit	Southwest Asian Heroin	4
+2002	New Orleans	Southwest Asian Heroin	1
+2002	New York	Southwest Asian Heroin	1
+2002	Washington, DC	Southwest Asian Heroin	6
+2002	[printed total row]	Southwest Asian Heroin	22
+2002	Atlanta	South American Heroin	29
+2002	Baltimore	South American Heroin	24
+2002	Boston	South American Heroin	27
+2002	Chicago	South American Heroin	19
+2002	Detroit	South American Heroin	12
+2002	Miami	South American Heroin	29
+2002	New Orleans	South American Heroin	22
+2002	New York	South American Heroin	60
+2002	Newark	South American Heroin	27
+2002	Orlando	South American Heroin	29
+2002	Philadelphia	South American Heroin	24
+2002	San Juan	South American Heroin	27
+2002	Washington, DC	South American Heroin	12
+2002	[printed total row]	South American Heroin	341
+2002	Dallas	Mexican Heroin	29
+2002	Denver	Mexican Heroin	23
+2002	El Paso	Mexican Heroin	7
+2002	Houston	Mexican Heroin	39
+2002	Los Angeles	Mexican Heroin	28
+2002	Phoenix	Mexican Heroin	29
+2002	San Diego	Mexican Heroin	30
+2002	San Francisco	Mexican Heroin	22
+2002	Seattle	Mexican Heroin	16
+2002	St. Louis	Mexican Heroin	18
+2002	[printed total row]	Mexican Heroin	241
+2003	Baltimore	Southeast Asian Heroin	1
+2003	Richmond	Southeast Asian Heroin	1
+2003	[printed total row]	Southeast Asian Heroin	2
+2003	Atlanta	Southwest Asian Heroin	7
+2003	Baltimore	Southwest Asian Heroin	1
+2003	Chicago	Southwest Asian Heroin	8
+2003	Detroit	Southwest Asian Heroin	4
+2003	New York	Southwest Asian Heroin	1
+2003	Richmond	Southwest Asian Heroin	1
+2003	Washington, DC	Southwest Asian Heroin	4
+2003	St. Louis	Southwest Asian Heroin	7
+2003	[printed total row]	Southwest Asian Heroin	33
+2003	Atlanta	South American Heroin	20
+2003	Baltimore	South American Heroin	24
+2003	Boston	South American Heroin	33
+2003	Chicago	South American Heroin	21
+2003	Detroit	South American Heroin	30
+2003	Miami	South American Heroin	40
+2003	New Orleans	South American Heroin	35
+2003	New York	South American Heroin	69
+2003	Newark	South American Heroin	40
+2003	Orlando	South American Heroin	37
+2003	Philadelphia	South American Heroin	41
+2003	Richmond	South American Heroin	14
+2003	San Juan	South American Heroin	35
+2003	Washington, DC	South American Heroin	22
+2003	St. Louis	South American Heroin	9
+2003	[printed total row]	South American Heroin	470
+2003	Atlanta	Mexican Heroin	2
+2003	Boston	Mexican Heroin	2
+2003	Chicago	Mexican Heroin	1
+2003	Philadelphia	Mexican Heroin	1
+2003	Dallas	Mexican Heroin	31
+2003	Denver	Mexican Heroin	32
+2003	El Paso	Mexican Heroin	13
+2003	Houston	Mexican Heroin	44
+2003	Los Angeles	Mexican Heroin	34
+2003	Phoenix	Mexican Heroin	38
+2003	San Antonio	Mexican Heroin	13
+2003	San Diego	Mexican Heroin	38
+2003	San Francisco	Mexican Heroin	27
+2003	Seattle	Mexican Heroin	27
+2003	St. Louis	Mexican Heroin	14
+2003	[printed total row]	Mexican Heroin	317
+2012	Baltimore	Southwest Asian Heroin	3
+2012	Pittsburgh	Southwest Asian Heroin	1
+2012	Washington, DC	Southwest Asian Heroin	8
+2012	[printed total row]	Southwest Asian Heroin	12
+2012	Atlanta	South American Heroin	30
+2012	Baltimore	South American Heroin	22
+2012	Boston	South American Heroin	31
+2012	Chicago	South American Heroin	16
+2012	Detroit	South American Heroin	26
+2012	Miami	South American Heroin	20
+2012	New Orleans	South American Heroin	21
+2012	New York	South American Heroin	41
+2012	Newark	South American Heroin	29
+2012	Orlando	South American Heroin	14
+2012	Philadelphia	South American Heroin	32
+2012	Pittsburgh	South American Heroin	14
+2012	Richmond	South American Heroin	15
+2012	San Juan	South American Heroin	36
+2012	Washington, DC	South American Heroin	8
+2012	Houston	South American Heroin	1
+2012	Phoenix	South American Heroin	1
+2012	St. Louis	South American Heroin	18
+2012	[printed total row]	South American Heroin	375
+2012	Baltimore	Mexican Heroin	1
+2012	Miami	Mexican Heroin	1
+2012	Richmond	Mexican Heroin	1
+2012	Albuquerque	Mexican Heroin	20
+2012	Dallas	Mexican Heroin	41
+2012	Denver	Mexican Heroin	32
+2012	Houston	Mexican Heroin	34
+2012	Los Angeles	Mexican Heroin	37
+2012	Phoenix	Mexican Heroin	37
+2012	Portland	Mexican Heroin	20
+2012	San Antonio	Mexican Heroin	20
+2012	San Diego	Mexican Heroin	29
+2012	San Francisco	Mexican Heroin	42
+2012	Seattle	Mexican Heroin	24
+2012	[printed total row]	Mexican Heroin	339
+2013	Baltimore	Southwest Asian Heroin	1
+2013	Boston	Southwest Asian Heroin	1
+2013	Washington, DC	Southwest Asian Heroin	6
+2013	[printed total row]	Southwest Asian Heroin	8
+2013	Atlanta	South American Heroin	17
+2013	Baltimore	South American Heroin	23
+2013	Boston	South American Heroin	23
+2013	Chicago	South American Heroin	23
+2013	Detroit	South American Heroin	22
+2013	Miami	South American Heroin	16
+2013	New Orleans	South American Heroin	17
+2013	New York	South American Heroin	43
+2013	Newark	South American Heroin	29
+2013	Orlando	South American Heroin	11
+2013	Philadelphia	South American Heroin	23
+2013	Pittsburgh	South American Heroin	15
+2013	Richmond	South American Heroin	12
+2013	San Juan	South American Heroin	19
+2013	Washington, DC	South American Heroin	16
+2013	Los Angeles	South American Heroin	1
+2013	St. Louis	South American Heroin	24
+2013	[printed total row]	South American Heroin	334
+2013	Miami	Mexican Heroin	2
+2013	New York	Mexican Heroin	1
+2013	Richmond	Mexican Heroin	1
+2013	Albuquerque	Mexican Heroin	14
+2013	Dallas	Mexican Heroin	34
+2013	Denver	Mexican Heroin	33
+2013	Houston	Mexican Heroin	20
+2013	Los Angeles	Mexican Heroin	34
+2013	Phoenix	Mexican Heroin	28
+2013	Portland	Mexican Heroin	20
+2013	San Antonio	Mexican Heroin	20
+2013	San Diego	Mexican Heroin	30
+2013	San Francisco	Mexican Heroin	31
+2013	Seattle	Mexican Heroin	26
+2013	[printed total row]	Mexican Heroin	293
+2013	Atlanta	Alleged Mexican White Heroin	7
+2013	Baltimore	Alleged Mexican White Heroin	4
+2013	Boston	Alleged Mexican White Heroin	1
+2013	Chicago	Alleged Mexican White Heroin	5
+2013	Detroit	Alleged Mexican White Heroin	9
+2013	Miami	Alleged Mexican White Heroin	5
+2013	New Orleans	Alleged Mexican White Heroin	6
+2013	New York	Alleged Mexican White Heroin	2
+2013	Newark	Alleged Mexican White Heroin	2
+2013	Orlando	Alleged Mexican White Heroin	7
+2013	Philadelphia	Alleged Mexican White Heroin	2
+2013	Pittsburgh	Alleged Mexican White Heroin	1
+2013	Richmond	Alleged Mexican White Heroin	3
+2013	Washington, DC	Alleged Mexican White Heroin	3
+2013	St. Louis	Alleged Mexican White Heroin	7
+2013	[printed total row]	Alleged Mexican White Heroin	64
+2014	Miami	MEX	1
+2014	New Orleans	MEX	2
+2014	San Francisco	MEX	1
+2014	[printed total row]	MEX	4
+2014	Albuquerque	MEX/T	18
+2014	Dallas	MEX/T	20
+2014	Denver	MEX/T	27
+2014	Houston	MEX/T	17
+2014	Los Angeles	MEX/T	22
+2014	Phoenix	MEX/T	29
+2014	Portland	MEX/T	19
+2014	San Antonio	MEX/T	7
+2014	San Diego	MEX/T	29
+2014	San Francisco	MEX/T	17
+2014	Seattle	MEX/T	28
+2014	[printed total row]	MEX/T	233
+2014	Detroit	MEX/BP	1
+2014	Miami	MEX/BP	2
+2014	New Orleans	MEX/BP	1
+2014	Washington, DC	MEX/BP	1
+2014	Albuquerque	MEX/BP	2
+2014	Dallas	MEX/BP	6
+2014	Denver	MEX/BP	5
+2014	Los Angeles	MEX/BP	6
+2014	Phoenix	MEX/BP	1
+2014	San Antonio	MEX/BP	12
+2014	San Diego	MEX/BP	3
+2014	San Francisco	MEX/BP	9
+2014	[printed total row]	MEX/BP	49
+2014	Newark	MEX-SA	1
+2014	[printed total row]	MEX-SA	1
+2014	Washington, DC	Southwest Asian Heroin	1
+2014	[printed total row]	Southwest Asian Heroin	1
+2014	Miami	South American Heroin	4
+2014	New York	South American Heroin	10
+2014	Newark	South American Heroin	4
+2014	Orlando	South American Heroin	1
+2014	Philadelphia	South American Heroin	2
+2014	Richmond	South American Heroin	1
+2014	San Juan	South American Heroin	12
+2014	[printed total row]	South American Heroin	34
+2014	Atlanta	Inconclusive Origin-South American Processing	14
+2014	Baltimore	Inconclusive Origin-South American Processing	24
+2014	Boston	Inconclusive Origin-South American Processing	19
+2014	Chicago	Inconclusive Origin-South American Processing	14
+2014	Detroit	Inconclusive Origin-South American Processing	18
+2014	Miami	Inconclusive Origin-South American Processing	19
+2014	New Orleans	Inconclusive Origin-South American Processing	18
+2014	New York	Inconclusive Origin-South American Processing	40
+2014	Newark	Inconclusive Origin-South American Processing	24
+2014	Orlando	Inconclusive Origin-South American Processing	10
+2014	Philadelphia	Inconclusive Origin-South American Processing	22
+2014	Pittsburgh	Inconclusive Origin-South American Processing	10
+2014	Richmond	Inconclusive Origin-South American Processing	11
+2014	San Juan	Inconclusive Origin-South American Processing	16
+2014	Washington, DC	Inconclusive Origin-South American Processing	19
+2014	Los Angeles	Inconclusive Origin-South American Processing	1
+2014	St. Louis	Inconclusive Origin-South American Processing	24
+2014	[printed total row]	Inconclusive Origin-South American Processing	303
+2014	Atlanta	UNK Heroin displaying characteristics of MEX-SA Heroin	1
+2014	Baltimore	UNK Heroin displaying characteristics of MEX-SA Heroin	1
+2014	Boston	UNK Heroin displaying characteristics of MEX-SA Heroin	3
+2014	Chicago	UNK Heroin displaying characteristics of MEX-SA Heroin	6
+2014	Detroit	UNK Heroin displaying characteristics of MEX-SA Heroin	2
+2014	New Orleans	UNK Heroin displaying characteristics of MEX-SA Heroin	2
+2014	New York	UNK Heroin displaying characteristics of MEX-SA Heroin	3
+2014	Orlando	UNK Heroin displaying characteristics of MEX-SA Heroin	2
+2014	Pittsburgh	UNK Heroin displaying characteristics of MEX-SA Heroin	3
+2014	Washington, DC	UNK Heroin displaying characteristics of MEX-SA Heroin	4
+2014	Houston	UNK Heroin displaying characteristics of MEX-SA Heroin	1
+2014	St. Louis	UNK Heroin displaying characteristics of MEX-SA Heroin	1
+2014	[printed total row]	UNK Heroin displaying characteristics of MEX-SA Heroin	29
+2014	Atlanta	Unknown Heroin	7
+2014	Baltimore	Unknown Heroin	5
+2014	Boston	Unknown Heroin	3
+2014	Chicago	Unknown Heroin	10
+2014	Detroit	Unknown Heroin	11
+2014	Miami	Unknown Heroin	2
+2014	New Orleans	Unknown Heroin	7
+2014	New York	Unknown Heroin	4
+2014	Newark	Unknown Heroin	2
+2014	Orlando	Unknown Heroin	1
+2014	Philadelphia	Unknown Heroin	8
+2014	Pittsburgh	Unknown Heroin	3
+2014	Richmond	Unknown Heroin	4
+2014	Washington, DC	Unknown Heroin	3
+2014	Dallas	Unknown Heroin	5
+2014	Houston	Unknown Heroin	2
+2014	Los Angeles	Unknown Heroin	1
+2014	Phoenix	Unknown Heroin	1
+2014	Seattle	Unknown Heroin	1
+2014	St. Louis	Unknown Heroin	4
+2014	[printed total row]	Unknown Heroin	84
+2013	Baltimore	Southwest Asian Heroin	1
+2013	Boston	Southwest Asian Heroin	1
+2013	Washington, DC	Southwest Asian Heroin	6
+2013	[printed total row]	Southwest Asian Heroin	8
+2013	Atlanta	South American Heroin	17
+2013	Baltimore	South American Heroin	23
+2013	Boston	South American Heroin	23
+2013	Chicago	South American Heroin	23
+2013	Detroit	South American Heroin	22
+2013	Miami	South American Heroin	16
+2013	New Orleans	South American Heroin	17
+2013	New York	South American Heroin	43
+2013	Newark	South American Heroin	29
+2013	Orlando	South American Heroin	11
+2013	Philadelphia	South American Heroin	23
+2013	Pittsburgh	South American Heroin	15
+2013	Richmond	South American Heroin	12
+2013	San Juan	South American Heroin	19
+2013	Washington, DC	South American Heroin	16
+2013	Houston	South American Heroin	1
+2013	St. Louis	South American Heroin	24
+2013	[printed total row]	South American Heroin	334
+2013	Miami	Mexican Heroin	2
+2013	New York	Mexican Heroin	1
+2013	Richmond	Mexican Heroin	1
+2013	Albuquerque	Mexican Heroin	14
+2013	Dallas	Mexican Heroin	34
+2013	Denver	Mexican Heroin	33
+2013	Houston	Mexican Heroin	20
+2013	Los Angeles	Mexican Heroin	34
+2013	Phoenix	Mexican Heroin	28
+2013	Portland	Mexican Heroin	20
+2013	San Antonio	Mexican Heroin	20
+2013	San Diego	Mexican Heroin	30
+2013	San Francisco	Mexican Heroin	31
+2013	Seattle	Mexican Heroin	26
+2013	[printed total row]	Mexican Heroin	293
+2013	Atlanta	Alleged Mexican White Heroin	7
+2013	Baltimore	Alleged Mexican White Heroin	4
+2013	Boston	Alleged Mexican White Heroin	1
+2013	Chicago	Alleged Mexican White Heroin	5
+2013	Detroit	Alleged Mexican White Heroin	9
+2013	Miami	Alleged Mexican White Heroin	5
+2013	New Orleans	Alleged Mexican White Heroin	6
+2013	New York	Alleged Mexican White Heroin	2
+2013	Newark	Alleged Mexican White Heroin	2
+2013	Orlando	Alleged Mexican White Heroin	7
+2013	Philadelphia	Alleged Mexican White Heroin	2
+2013	Pittsburgh	Alleged Mexican White Heroin	1
+2013	Richmond	Alleged Mexican White Heroin	3
+2013	Washington, DC	Alleged Mexican White Heroin	3
+2013	St. Louis	Alleged Mexican White Heroin	7
+2013	[printed total row]	Alleged Mexican White Heroin	64
+2014	Miami	Mexican Heroin	1
+2014	New Orleans	Mexican Heroin	2
+2014	San Francisco	Mexican Heroin	1
+2014	[printed total row]	Mexican Heroin	4
+2014	Albuquerque	Mexican Tar Heroin	18
+2014	Dallas	Mexican Tar Heroin	20
+2014	Denver	Mexican Tar Heroin	27
+2014	Houston	Mexican Tar Heroin	17
+2014	Los Angeles	Mexican Tar Heroin	22
+2014	Phoenix	Mexican Tar Heroin	29
+2014	Portland	Mexican Tar Heroin	19
+2014	San Antonio	Mexican Tar Heroin	7
+2014	San Diego	Mexican Tar Heroin	29
+2014	San Francisco	Mexican Tar Heroin	17
+2014	Seattle	Mexican Tar Heroin	28
+2014	[printed total row]	Mexican Tar Heroin	233
+2014	Detroit	Mexican Brown Powder Heroin	1
+2014	Miami	Mexican Brown Powder Heroin	2
+2014	New Orleans	Mexican Brown Powder Heroin	1
+2014	Washington, DC	Mexican Brown Powder Heroin	1
+2014	Albuquerque	Mexican Brown Powder Heroin	2
+2014	Dallas	Mexican Brown Powder Heroin	6
+2014	Denver	Mexican Brown Powder Heroin	5
+2014	Los Angeles	Mexican Brown Powder Heroin	6
+2014	Phoenix	Mexican Brown Powder Heroin	1
+2014	San Antonio	Mexican Brown Powder Heroin	12
+2014	San Diego	Mexican Brown Powder Heroin	3
+2014	San Francisco	Mexican Brown Powder Heroin	9
+2014	[printed total row]	Mexican Brown Powder Heroin	49
+2014	Newark	Mexican South American Heroin	1
+2014	[printed total row]	Mexican South American Heroin	1
+2014	Washington, DC	Southwest Asian Heroin	1
+2014	[printed total row]	Southwest Asian Heroin	1
+2014	Miami	South American Heroin	4
+2014	New York	South American Heroin	10
+2014	Newark	South American Heroin	4
+2014	Orlando	South American Heroin	1
+2014	Philadelphia	South American Heroin	2
+2014	Richmond	South American Heroin	1
+2014	San Juan	South American Heroin	12
+2014	[printed total row]	South American Heroin	34
+2014	Atlanta	Inconclusive Origin-South American Processing	14
+2014	Baltimore	Inconclusive Origin-South American Processing	24
+2014	Boston	Inconclusive Origin-South American Processing	19
+2014	Chicago	Inconclusive Origin-South American Processing	14
+2014	Detroit	Inconclusive Origin-South American Processing	18
+2014	Miami	Inconclusive Origin-South American Processing	19
+2014	New Orleans	Inconclusive Origin-South American Processing	18
+2014	New York	Inconclusive Origin-South American Processing	40
+2014	Newark	Inconclusive Origin-South American Processing	24
+2014	Orlando	Inconclusive Origin-South American Processing	10
+2014	Philadelphia	Inconclusive Origin-South American Processing	22
+2014	Pittsburgh	Inconclusive Origin-South American Processing	10
+2014	Richmond	Inconclusive Origin-South American Processing	11
+2014	San Juan	Inconclusive Origin-South American Processing	16
+2014	Washington, DC	Inconclusive Origin-South American Processing	19
+2014	Los Angeles	Inconclusive Origin-South American Processing	1
+2014	St. Louis	Inconclusive Origin-South American Processing	24
+2014	[printed total row]	Inconclusive Origin-South American Processing	303
+2015	Detroit	MEX	2
+2015	Dallas	MEX	5
+2015	Denver	MEX	2
+2015	Los Angeles	MEX	2
+2015	Phoenix	MEX	5
+2015	San Antonio	MEX	2
+2015	San Diego	MEX	2
+2015	San Francisco	MEX	10
+2015	Seattle	MEX	2
+2015	[printed total row]	MEX	32
+2015	Albuquerque	MEX/T	15
+2015	Dallas	MEX/T	10
+2015	Denver	MEX/T	36
+2015	Houston	MEX/T	13
+2015	Los Angeles	MEX/T	38
+2015	Phoenix	MEX/T	33
+2015	Portland	MEX/T	16
+2015	San Antonio	MEX/T	9
+2015	San Diego	MEX/T	29
+2015	San Francisco	MEX/T	21
+2015	Seattle	MEX/T	32
+2015	[printed total row]	MEX/T	252
+2015	Miami	MEX/BP	4
+2015	New York	MEX/BP	1
+2015	Richmond	MEX/BP	1
+2015	Albuquerque	MEX/BP	2
+2015	Dallas	MEX/BP	23
+2015	Denver	MEX/BP	2
+2015	Phoenix	MEX/BP	2
+2015	San Antonio	MEX/BP	4
+2015	San Diego	MEX/BP	2
+2015	San Francisco	MEX/BP	8
+2015	[printed total row]	MEX/BP	49
+2015	Atlanta	MEX-SA	23
+2015	Baltimore	MEX-SA	3
+2015	Boston	MEX-SA	23
+2015	Chicago	MEX-SA	11
+2015	Detroit	MEX-SA	19
+2015	Miami	MEX-SA	14
+2015	New Orleans	MEX-SA	18
+2015	New York	MEX-SA	30
+2015	Newark	MEX-SA	20
+2015	Orlando	MEX-SA	11
+2015	Philadelphia	MEX-SA	25
+2015	Pittsburgh	MEX-SA	11
+2015	Richmond	MEX-SA	4
+2015	San Juan	MEX-SA	9
+2015	Washington, DC	MEX-SA	19
+2015	Dallas	MEX-SA	1
+2015	Houston	MEX-SA	7
+2015	San Antonio	MEX-SA	4
+2015	St. Louis	MEX-SA	15
+2015	[printed total row]	MEX-SA	267
+2015	Baltimore	Southwest Asian Heroin	1
+2015	New York	Southwest Asian Heroin	2
+2015	[printed total row]	Southwest Asian Heroin	3
+2015	Atlanta	South American Heroin	7
+2015	Baltimore	South American Heroin	3
+2015	Boston	South American Heroin	1
+2015	Chicago	South American Heroin	3
+2015	Detroit	South American Heroin	1
+2015	Miami	South American Heroin	2
+2015	New York	South American Heroin	6
+2015	Newark	South American Heroin	2
+2015	Richmond	South American Heroin	2
+2015	San Juan	South American Heroin	7
+2015	Washington, DC	South American Heroin	1
+2015	St. Louis	South American Heroin	7
+2015	[printed total row]	South American Heroin	42
+2015	Atlanta	Inconclusive Origin-South American Processing	6
+2015	Baltimore	Inconclusive Origin-South American Processing	23
+2015	Boston	Inconclusive Origin-South American Processing	7
+2015	Chicago	Inconclusive Origin-South American Processing	19
+2015	Detroit	Inconclusive Origin-South American Processing	11
+2015	Miami	Inconclusive Origin-South American Processing	4
+2015	New Orleans	Inconclusive Origin-South American Processing	10
+2015	New York	Inconclusive Origin-South American Processing	16
+2015	Newark	Inconclusive Origin-South American Processing	16
+2015	Orlando	Inconclusive Origin-South American Processing	1
+2015	Philadelphia	Inconclusive Origin-South American Processing	15
+2015	Pittsburgh	Inconclusive Origin-South American Processing	6
+2015	Richmond	Inconclusive Origin-South American Processing	8
+2015	San Juan	Inconclusive Origin-South American Processing	17
+2015	Washington, DC	Inconclusive Origin-South American Processing	12
+2015	Dallas	Inconclusive Origin-South American Processing	1
+2015	St. Louis	Inconclusive Origin-South American Processing	6
+2015	[printed total row]	Inconclusive Origin-South American Processing	178
+2014	Miami	Mexican Heroin	1
+2014	New Orleans	Mexican Heroin	2
+2014	San Francisco	Mexican Heroin	1
+2014	[printed total row]	Mexican Heroin	4
+2014	Albuquerque	Mexican Tar Heroin	18
+2014	Dallas	Mexican Tar Heroin	20
+2014	Denver	Mexican Tar Heroin	27
+2014	Houston	Mexican Tar Heroin	17
+2014	Los Angeles	Mexican Tar Heroin	22
+2014	Phoenix	Mexican Tar Heroin	29
+2014	Portland	Mexican Tar Heroin	19
+2014	San Antonio	Mexican Tar Heroin	7
+2014	San Diego	Mexican Tar Heroin	29
+2014	San Francisco	Mexican Tar Heroin	17
+2014	Seattle	Mexican Tar Heroin	28
+2014	[printed total row]	Mexican Tar Heroin	233
+2014	Detroit	Mexican Brown Powder Heroin	1
+2014	Miami	Mexican Brown Powder Heroin	2
+2014	New Orleans	Mexican Brown Powder Heroin	1
+2014	Washington, DC	Mexican Brown Powder Heroin	1
+2014	Albuquerque	Mexican Brown Powder Heroin	2
+2014	Dallas	Mexican Brown Powder Heroin	6
+2014	Denver	Mexican Brown Powder Heroin	5
+2014	Los Angeles	Mexican Brown Powder Heroin	6
+2014	Phoenix	Mexican Brown Powder Heroin	1
+2014	San Antonio	Mexican Brown Powder Heroin	12
+2014	San Diego	Mexican Brown Powder Heroin	3
+2014	San Francisco	Mexican Brown Powder Heroin	9
+2014	[printed total row]	Mexican Brown Powder Heroin	49
+2014	Newark	MEX-SA Heroin	1
+2014	[printed total row]	MEX-SA Heroin	1
+2014	Washington, DC	Southwest Asian Heroin	1
+2014	[printed total row]	Southwest Asian Heroin	1
+2014	Miami	South American Heroin	4
+2014	New York	South American Heroin	10
+2014	Newark	South American Heroin	4
+2014	Orlando	South American Heroin	1
+2014	Philadelphia	South American Heroin	2
+2014	Richmond	South American Heroin	1
+2014	San Juan	South American Heroin	12
+2014	[printed total row]	South American Heroin	34
+2014	Atlanta	Inconclusive Origin-South American Processing	14
+2014	Baltimore	Inconclusive Origin-South American Processing	24
+2014	Boston	Inconclusive Origin-South American Processing	19
+2014	Chicago	Inconclusive Origin-South American Processing	14
+2014	Detroit	Inconclusive Origin-South American Processing	18
+2014	Miami	Inconclusive Origin-South American Processing	19
+2014	New Orleans	Inconclusive Origin-South American Processing	18
+2014	New York	Inconclusive Origin-South American Processing	40
+2014	Newark	Inconclusive Origin-South American Processing	24
+2014	Orlando	Inconclusive Origin-South American Processing	10
+2014	Philadelphia	Inconclusive Origin-South American Processing	22
+2014	Pittsburgh	Inconclusive Origin-South American Processing	10
+2014	Richmond	Inconclusive Origin-South American Processing	11
+2014	San Juan	Inconclusive Origin-South American Processing	16
+2014	Washington, DC	Inconclusive Origin-South American Processing	19
+2014	Los Angeles	Inconclusive Origin-South American Processing	1
+2014	St. Louis	Inconclusive Origin-South American Processing	24
+2014	[printed total row]	Inconclusive Origin-South American Processing	303
+2015	Detroit	MEX	2
+2015	Dallas	MEX	5
+2015	Denver	MEX	2
+2015	Los Angeles	MEX	2
+2015	Phoenix	MEX	5
+2015	San Antonio	MEX	2
+2015	San Diego	MEX	2
+2015	San Francisco	MEX	10
+2015	Seattle	MEX	2
+2015	[printed total row]	MEX	32
+2015	Albuquerque	MEX/T	15
+2015	Dallas	MEX/T	10
+2015	Denver	MEX/T	36
+2015	Houston	MEX/T	13
+2015	Los Angeles	MEX/T	38
+2015	Phoenix	MEX/T	33
+2015	Portland	MEX/T	16
+2015	San Antonio	MEX/T	9
+2015	San Diego	MEX/T	29
+2015	San Francisco	MEX/T	21
+2015	Seattle	MEX/T	32
+2015	[printed total row]	MEX/T	252
+2015	Miami	MEX/BP	4
+2015	New York	MEX/BP	1
+2015	Richmond	MEX/BP	1
+2015	Albuquerque	MEX/BP	2
+2015	Dallas	MEX/BP	23
+2015	Denver	MEX/BP	2
+2015	Phoenix	MEX/BP	2
+2015	San Antonio	MEX/BP	4
+2015	San Diego	MEX/BP	2
+2015	San Francisco	MEX/BP	8
+2015	[printed total row]	MEX/BP	49
+2015	Atlanta	MEX-SA	23
+2015	Baltimore	MEX-SA	3
+2015	Boston	MEX-SA	23
+2015	Chicago	MEX-SA	11
+2015	Detroit	MEX-SA	19
+2015	Miami	MEX-SA	14
+2015	New Orleans	MEX-SA	18
+2015	New York	MEX-SA	30
+2015	Newark	MEX-SA	20
+2015	Orlando	MEX-SA	11
+2015	Philadelphia	MEX-SA	25
+2015	Pittsburgh	MEX-SA	11
+2015	Richmond	MEX-SA	4
+2015	San Juan	MEX-SA	9
+2015	Washington, DC	MEX-SA	19
+2015	Dallas	MEX-SA	1
+2015	Houston	MEX-SA	7
+2015	San Antonio	MEX-SA	4
+2015	St. Louis	MEX-SA	15
+2015	[printed total row]	MEX-SA	267
+2015	Baltimore	Southwest Asian Heroin	1
+2015	New York	Southwest Asian Heroin	2
+2015	[printed total row]	Southwest Asian Heroin	3
+2015	Atlanta	South American Heroin	7
+2015	Baltimore	South American Heroin	3
+2015	Boston	South American Heroin	1
+2015	Chicago	South American Heroin	3
+2015	Detroit	South American Heroin	1
+2015	Miami	South American Heroin	2
+2015	New York	South American Heroin	6
+2015	Newark	South American Heroin	2
+2015	Richmond	South American Heroin	2
+2015	San Juan	South American Heroin	7
+2015	Washington, DC	South American Heroin	1
+2015	St. Louis	South American Heroin	7
+2015	[printed total row]	South American Heroin	42
+2015	Atlanta	Inconclusive Origin-South American Processing	6
+2015	Baltimore	Inconclusive Origin-South American Processing	23
+2015	Boston	Inconclusive Origin-South American Processing	7
+2015	Chicago	Inconclusive Origin-South American Processing	19
+2015	Detroit	Inconclusive Origin-South American Processing	11
+2015	Miami	Inconclusive Origin-South American Processing	4
+2015	New Orleans	Inconclusive Origin-South American Processing	10
+2015	New York	Inconclusive Origin-South American Processing	16
+2015	Newark	Inconclusive Origin-South American Processing	16
+2015	Orlando	Inconclusive Origin-South American Processing	1
+2015	Philadelphia	Inconclusive Origin-South American Processing	15
+2015	Pittsburgh	Inconclusive Origin-South American Processing	6
+2015	Richmond	Inconclusive Origin-South American Processing	8
+2015	San Juan	Inconclusive Origin-South American Processing	17
+2015	Washington, DC	Inconclusive Origin-South American Processing	12
+2015	Dallas	Inconclusive Origin-South American Processing	1
+2015	St. Louis	Inconclusive Origin-South American Processing	6
+2015	[printed total row]	Inconclusive Origin-South American Processing	178
+2016	Detroit	MEX	2
+2016	San Juan	MEX	3
+2016	Dallas	MEX	5
+2016	Los Angeles	MEX	2
+2016	Phoenix	MEX	2
+2016	San Antonio	MEX	2
+2016	San Francisco	MEX	2
+2016	[printed total row]	MEX	18
+2016	Albuquerque	MEX/T	14
+2016	Dallas	MEX/T	21
+2016	Denver	MEX/T	35
+2016	Houston	MEX/T	2
+2016	Los Angeles	MEX/T	25
+2016	Phoenix	MEX/T	27
+2016	Portland	MEX/T	13
+2016	San Antonio	MEX/T	9
+2016	San Diego	MEX/T	27
+2016	San Francisco	MEX/T	25
+2016	Seattle	MEX/T	25
+2016	St. Louis	MEX/T	1
+2016	[printed total row]	MEX/T	224
+2016	Orlando	MEX/BP	1
+2016	San Juan	MEX/BP	6
+2016	Dallas	MEX/BP	5
+2016	Denver	MEX/BP	1
+2016	Houston	MEX/BP	1
+2016	Los Angeles	MEX/BP	3
+2016	Phoenix	MEX/BP	1
+2016	San Antonio	MEX/BP	2
+2016	San Francisco	MEX/BP	2
+2016	St. Louis	MEX/BP	1
+2016	[printed total row]	MEX/BP	23
+2016	Atlanta	MEX-SA	22
+2016	Baltimore	MEX-SA	3
+2016	Boston	MEX-SA	19
+2016	Chicago	MEX-SA	27
+2016	Detroit	MEX-SA	28
+2016	Miami	MEX-SA	9
+2016	New Orleans	MEX-SA	25
+2016	New York	MEX-SA	32
+2016	Newark	MEX-SA	20
+2016	Orlando	MEX-SA	9
+2016	Philadelphia	MEX-SA	29
+2016	Pittsburgh	MEX-SA	3
+2016	Richmond	MEX-SA	9
+2016	Washington, DC	MEX-SA	19
+2016	Houston	MEX-SA	2
+2016	Los Angeles	MEX-SA	2
+2016	San Diego	MEX-SA	1
+2016	St. Louis	MEX-SA	19
+2016	[printed total row]	MEX-SA	278
+2016	Miami	Southwest Asian Heroin	1
+2016	Washington, DC	Southwest Asian Heroin	3
+2016	[printed total row]	Southwest Asian Heroin	4
+2016	San Juan	South American Heroin	10
+2016	Washington, DC	South American Heroin	2
+2016	Phoenix	South American Heroin	2
+2016	[printed total row]	South American Heroin	14
+2016	Atlanta	Inconclusive Origin-South American Processing	5
+2016	Baltimore	Inconclusive Origin-South American Processing	22
+2016	Boston	Inconclusive Origin-South American Processing	6
+2016	Chicago	Inconclusive Origin-South American Processing	6
+2016	Detroit	Inconclusive Origin-South American Processing	1
+2016	Miami	Inconclusive Origin-South American Processing	6
+2016	New Orleans	Inconclusive Origin-South American Processing	1
+2016	New York	Inconclusive Origin-South American Processing	14
+2016	Newark	Inconclusive Origin-South American Processing	6
+2016	Orlando	Inconclusive Origin-South American Processing	2
+2016	Philadelphia	Inconclusive Origin-South American Processing	1
+2016	Pittsburgh	Inconclusive Origin-South American Processing	3
+2016	Richmond	Inconclusive Origin-South American Processing	4
+2016	San Juan	Inconclusive Origin-South American Processing	12
+2016	Washington, DC	Inconclusive Origin-South American Processing	7
+2016	Dallas	Inconclusive Origin-South American Processing	1
+2016	Phoenix	Inconclusive Origin-South American Processing	3
+2016	St. Louis	Inconclusive Origin-South American Processing	6
+2016	[printed total row]	Inconclusive Origin-South American Processing	106
+1997	Atlanta	all origins	
+1998	Atlanta	all origins	
+1999	Atlanta	all origins	
+2000	Atlanta	all origins	
+1997	Baltimore	all origins	
+1998	Baltimore	all origins	
+1999	Baltimore	all origins	
+2000	Baltimore	all origins	
+1997	Boston	all origins	
+1998	Boston	all origins	
+1999	Boston	all origins	
+2000	Boston	all origins	
+1997	Chicago	all origins	
+1998	Chicago	all origins	
+1999	Chicago	all origins	
+2000	Chicago	all origins	
+1997	Dallas	all origins	
+1998	Dallas	all origins	
+1999	Dallas	all origins	
+2000	Dallas	all origins	
+1997	Denver	all origins	
+1998	Denver	all origins	
+1999	Denver	all origins	
+2000	Denver	all origins	
+1997	Detroit	all origins	
+1998	Detroit	all origins	
+1999	Detroit	all origins	
+2000	Detroit	all origins	
+1999	El Paso	all origins	
+2000	El Paso	all origins	
+1997	Houston	all origins	
+1998	Houston	all origins	
+1999	Houston	all origins	
+2000	Houston	all origins	
+1997	Los Angeles	all origins	
+1998	Los Angeles	all origins	
+1999	Los Angeles	all origins	
+2000	Los Angeles	all origins	
+1997	Miami	all origins	
+1998	Miami	all origins	
+1999	Miami	all origins	
+2000	Miami	all origins	
+1997	New Orleans	all origins	
+1998	New Orleans	all origins	
+1999	New Orleans	all origins	
+2000	New Orleans	all origins	
+1997	New York	all origins	
+1998	New York	all origins	
+1999	New York	all origins	
+2000	New York	all origins	
+1997	Newark	all origins	
+1998	Newark	all origins	
+1999	Newark	all origins	
+2000	Newark	all origins	
+1997	Orlando	all origins	
+1998	Orlando	all origins	
+1999	Orlando	all origins	
+2000	Orlando	all origins	
+1997	Philadelphia	all origins	
+1998	Philadelphia	all origins	
+1999	Philadelphia	all origins	
+2000	Philadelphia	all origins	
+1997	Phoenix	all origins	
+1998	Phoenix	all origins	
+1999	Phoenix	all origins	
+2000	Phoenix	all origins	
+1997	San Diego	all origins	
+1998	San Diego	all origins	
+1999	San Diego	all origins	
+2000	San Diego	all origins	
+1997	San Francisco	all origins	
+1998	San Francisco	all origins	
+1999	San Francisco	all origins	
+2000	San Francisco	all origins	
+1997	San Juan	all origins	
+1998	San Juan	all origins	
+1999	San Juan	all origins	
+2000	San Juan	all origins	
+1997	Seattle	all origins	
+1998	Seattle	all origins	
+1999	Seattle	all origins	
+2000	Seattle	all origins	
+1997	St. Louis	all origins	
+1998	St. Louis	all origins	
+1999	St. Louis	all origins	
+2000	St. Louis	all origins	
+1997	Washington, DC	all origins	
+1998	Washington, DC	all origins	
+1999	Washington, DC	all origins	
+2000	Washington, DC	all origins	
+1997	[printed total row]	all origins	
+1998	[printed total row]	all origins	
+1999	[printed total row]	all origins	
+2000	[printed total row]	all origins	
+1997	Atlanta	all origins	
+1998	Atlanta	all origins	
+1999	Atlanta	all origins	
+2000	Atlanta	all origins	
+1997	Baltimore	all origins	
+1998	Baltimore	all origins	
+1999	Baltimore	all origins	
+2000	Baltimore	all origins	
+1997	Boston	all origins	
+1998	Boston	all origins	
+1999	Boston	all origins	
+2000	Boston	all origins	
+1997	Chicago	all origins	
+1998	Chicago	all origins	
+1999	Chicago	all origins	
+2000	Chicago	all origins	
+1997	Dallas	all origins	
+1998	Dallas	all origins	
+1999	Dallas	all origins	
+2000	Dallas	all origins	
+1997	Denver	all origins	
+1998	Denver	all origins	
+1999	Denver	all origins	
+2000	Denver	all origins	
+1997	Detroit	all origins	
+1998	Detroit	all origins	
+1999	Detroit	all origins	
+2000	Detroit	all origins	
+1999	El Paso	all origins	
+2000	El Paso	all origins	
+1997	Houston	all origins	
+1998	Houston	all origins	
+1999	Houston	all origins	
+2000	Houston	all origins	
+1997	Los Angeles	all origins	
+1998	Los Angeles	all origins	
+1999	Los Angeles	all origins	
+2000	Los Angeles	all origins	
+1997	Miami	all origins	
+1998	Miami	all origins	
+1999	Miami	all origins	
+2000	Miami	all origins	
+1997	New Orleans	all origins	
+1998	New Orleans	all origins	
+1999	New Orleans	all origins	
+2000	New Orleans	all origins	
+1997	New York	all origins	
+1998	New York	all origins	
+1999	New York	all origins	
+2000	New York	all origins	
+1997	Newark	all origins	
+1998	Newark	all origins	
+1999	Newark	all origins	
+2000	Newark	all origins	
+1997	Orlando	all origins	
+1998	Orlando	all origins	
+1999	Orlando	all origins	
+2000	Orlando	all origins	
+1997	Philadelphia	all origins	
+1998	Philadelphia	all origins	
+1999	Philadelphia	all origins	
+2000	Philadelphia	all origins	
+1997	Phoenix	all origins	
+1998	Phoenix	all origins	
+1999	Phoenix	all origins	
+2000	Phoenix	all origins	
+1997	San Diego	all origins	
+1998	San Diego	all origins	
+1999	San Diego	all origins	
+2000	San Diego	all origins	
+1997	San Francisco	all origins	
+1998	San Francisco	all origins	
+1999	San Francisco	all origins	
+2000	San Francisco	all origins	
+1997	San Juan	all origins	
+1998	San Juan	all origins	
+1999	San Juan	all origins	
+2000	San Juan	all origins	
+1997	Seattle	all origins	
+1998	Seattle	all origins	
+1999	Seattle	all origins	
+2000	Seattle	all origins	
+1997	St. Louis	all origins	
+1998	St. Louis	all origins	
+1999	St. Louis	all origins	
+2000	St. Louis	all origins	
+1997	Washington, DC	all origins	
+1998	Washington, DC	all origins	
+1999	Washington, DC	all origins	
+2000	Washington, DC	all origins	
+1997	[printed total row]	all origins	
+1998	[printed total row]	all origins	
+1999	[printed total row]	all origins	
+2000	[printed total row]	all origins	
+1997	Atlanta	all origins	
+1998	Atlanta	all origins	
+1999	Atlanta	all origins	
+2000	Atlanta	all origins	
+2001	Atlanta	all origins	
+1997	Baltimore	all origins	
+1998	Baltimore	all origins	
+1999	Baltimore	all origins	
+2000	Baltimore	all origins	
+2001	Baltimore	all origins	
+1997	Boston	all origins	
+1998	Boston	all origins	
+1999	Boston	all origins	
+2000	Boston	all origins	
+2001	Boston	all origins	
+1997	Chicago	all origins	
+1998	Chicago	all origins	
+1999	Chicago	all origins	
+2000	Chicago	all origins	
+2001	Chicago	all origins	
+1997	Dallas	all origins	
+1998	Dallas	all origins	
+1999	Dallas	all origins	
+2000	Dallas	all origins	
+2001	Dallas	all origins	
+1997	Denver	all origins	
+1998	Denver	all origins	
+1999	Denver	all origins	
+2000	Denver	all origins	
+2001	Denver	all origins	
+1997	Detroit	all origins	
+1998	Detroit	all origins	
+1999	Detroit	all origins	
+2000	Detroit	all origins	
+2001	Detroit	all origins	
+1999	El Paso	all origins	
+2000	El Paso	all origins	
+2001	El Paso	all origins	
+1997	Houston	all origins	
+1998	Houston	all origins	
+1999	Houston	all origins	
+2000	Houston	all origins	
+2001	Houston	all origins	
+1997	Los Angeles	all origins	
+1998	Los Angeles	all origins	
+1999	Los Angeles	all origins	
+2000	Los Angeles	all origins	
+2001	Los Angeles	all origins	
+1997	Miami	all origins	
+1998	Miami	all origins	
+1999	Miami	all origins	
+2000	Miami	all origins	
+2001	Miami	all origins	
+1997	New Orleans	all origins	
+1998	New Orleans	all origins	
+1999	New Orleans	all origins	
+2000	New Orleans	all origins	
+2001	New Orleans	all origins	
+1997	New York	all origins	
+1998	New York	all origins	
+1999	New York	all origins	
+2000	New York	all origins	
+2001	New York	all origins	
+1997	Newark	all origins	
+1998	Newark	all origins	
+1999	Newark	all origins	
+2000	Newark	all origins	
+2001	Newark	all origins	
+1997	Orlando	all origins	
+1998	Orlando	all origins	
+1999	Orlando	all origins	
+2000	Orlando	all origins	
+2001	Orlando	all origins	
+1997	Philadelphia	all origins	
+1998	Philadelphia	all origins	
+1999	Philadelphia	all origins	
+2000	Philadelphia	all origins	
+2001	Philadelphia	all origins	
+1997	Phoenix	all origins	
+1998	Phoenix	all origins	
+1999	Phoenix	all origins	
+2000	Phoenix	all origins	
+2001	Phoenix	all origins	
+1997	San Diego	all origins	
+1998	San Diego	all origins	
+1999	San Diego	all origins	
+2000	San Diego	all origins	
+2001	San Diego	all origins	
+1997	San Francisco	all origins	
+1998	San Francisco	all origins	
+1999	San Francisco	all origins	
+2000	San Francisco	all origins	
+2001	San Francisco	all origins	
+1997	San Juan	all origins	
+1998	San Juan	all origins	
+1999	San Juan	all origins	
+2000	San Juan	all origins	
+2001	San Juan	all origins	
+1997	Seattle	all origins	
+1998	Seattle	all origins	
+1999	Seattle	all origins	
+2000	Seattle	all origins	
+2001	Seattle	all origins	
+1997	St. Louis	all origins	
+1998	St. Louis	all origins	
+1999	St. Louis	all origins	
+2000	St. Louis	all origins	
+2001	St. Louis	all origins	
+1997	Washington, DC	all origins	
+1998	Washington, DC	all origins	
+1999	Washington, DC	all origins	
+2000	Washington, DC	all origins	
+2001	Washington, DC	all origins	
+1993	Atlanta	Southeast Asian	13
+1993	Atlanta	Southwest Asian	2
+1993	Atlanta	South American	2
+1993	Atlanta	all types of heroin	
+1993	Baltimore	Southeast Asian	3
+1993	Baltimore	Southwest Asian	1
+1993	Baltimore	South American	1
+1993	Baltimore	all types of heroin	
+1993	Boston	Southeast Asian	6
+1993	Boston	Southwest Asian	5
+1993	Boston	South American	4
+1993	Boston	all types of heroin	
+1993	Chicago	Southeast Asian	8
+1993	Chicago	all types of heroin	
+1993	Dallas	Mexican	21
+1993	Dallas	all types of heroin	
+1993	Denver	Mexican	19
+1993	Denver	all types of heroin	
+1993	Detroit	Southeast Asian	21
+1993	Detroit	Southwest Asian	3
+1993	Detroit	all types of heroin	
+1993	Houston	Southeast Asian	2
+1993	Houston	Mexican	22
+1993	Houston	all types of heroin	
+1993	Los Angeles	Southeast Asian	1
+1993	Los Angeles	Mexican	20
+1993	Los Angeles	all types of heroin	
+1993	Miami	Southeast Asian	3
+1993	Miami	Southwest Asian	3
+1993	Miami	South American	4
+1993	Miami	all types of heroin	
+1993	Newark	Southeast Asian	4
+1993	Newark	Southwest Asian	5
+1993	Newark	South American	11
+1993	Newark	all types of heroin	
+1993	New Orleans	Southeast Asian	2
+1993	New Orleans	Southwest Asian	1
+1993	New Orleans	South American	1
+1993	New Orleans	all types of heroin	
+1993	New York	Southeast Asian	4
+1993	New York	Southwest Asian	5
+1993	New York	South American	13
+1993	New York	all types of heroin	
+1993	Philadelphia	Southeast Asian	1
+1993	Philadelphia	Southwest Asian	3
+1993	Philadelphia	South American	5
+1993	Philadelphia	all types of heroin	
+1993	Phoenix	Mexican	22
+1993	Phoenix	all types of heroin	
+1993	San Diego	Mexican	31
+1993	San Diego	all types of heroin	
+1993	San Francisco	Southwest Asian	2
+1993	San Francisco	Mexican	11
+1993	San Francisco	all types of heroin	
+1993	San Juan	Southeast Asian	2
+1993	San Juan	Southwest Asian	6
+1993	San Juan	South American	3
+1993	San Juan	all types of heroin	
+1993	Seattle	Mexican	7
+1993	Seattle	all types of heroin	
+1993	St. Louis	Southeast Asian	3
+1993	St. Louis	Mexican	7
+1993	St. Louis	all types of heroin	
+1993	Washington, DC	Southeast Asian	23
+1993	Washington, DC	Southwest Asian	1
+1993	Washington, DC	South American	4
+1993	Washington, DC	all types of heroin	
+1993	[printed total row]	Southeast Asian	96
+1993	[printed total row]	Southwest Asian	37
+1993	[printed total row]	Mexican	160
+1993	[printed total row]	South American	48
+1993	[printed total row]	all types of heroin	
+1992	Atlanta	Southeast Asian	1
+1992	Atlanta	Unclassifiable	
+1992	Atlanta	all types of heroin	
+1992	Boston	Southeast Asian	2
+1992	Boston	Southwest Asian	3
+1992	Boston	all types of heroin	
+1992	Dallas	Mexican	2
+1992	Dallas	all types of heroin	
+1992	Denver	Mexican	4
+1992	Denver	all types of heroin	
+1992	Detroit	Southeast Asian	1
+1992	Detroit	Southwest Asian	1
+1992	Detroit	Unclassifiable	
+1992	Detroit	all types of heroin	
+1992	Houston	Mexican	4
+1992	Houston	Unclassifiable	
+1992	Houston	all types of heroin	
+1992	Los Angeles	Mexican	5
+1992	Los Angeles	all types of heroin	
+1992	Newark	Southeast Asian	1
+1992	Newark	Southwest Asian	4
+1992	Newark	Unclassifiable	
+1992	Newark	all types of heroin	
+1992	New Orleans	Southeast Asian	3
+1992	New Orleans	Unclassifiable	
+1992	New Orleans	all types of heroin	
+1992	New York	Southeast Asian	2
+1992	New York	Southwest Asian	8
+1992	New York	Unclassifiable	
+1992	New York	all types of heroin	
+1992	Philadelphia	Southwest Asian	4
+1992	Philadelphia	all types of heroin	
+1992	Phoenix	Mexican	3
+1992	Phoenix	Unclassifiable	
+1992	Phoenix	all types of heroin	
+1992	Puerto Rico	Southeast Asian	1
+1992	Puerto Rico	Southwest Asian	3
+1992	Puerto Rico	Unclassifiable	
+1992	Puerto Rico	all types of heroin	
+1992	San Diego	Mexican	7
+1992	San Diego	all types of heroin	
+1992	San Francisco	Southwest Asian	1
+1992	San Francisco	Mexican	8
+1992	San Francisco	Unclassifiable	
+1992	San Francisco	all types of heroin	
+1992	Seattle	Mexican	5
+1992	Seattle	all types of heroin	
+1992	St. Louis	Southeast Asian	1
+1992	St. Louis	Southwest Asian	1
+1992	St. Louis	Unclassifiable	
+1992	St. Louis	all types of heroin	
+1992	Washington, DC	Southeast Asian	1
+1992	Washington, DC	Southwest Asian	1
+1992	Washington, DC	all types of heroin	
+1992	[printed total row]	Southeast Asian	13
+1992	[printed total row]	Southwest Asian	26
+1992	[printed total row]	Mexican	38
+1992	[printed total row]	Unclassifiable	16
+1992	[printed total row]	all types of heroin	93
