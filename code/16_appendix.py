@@ -16,7 +16,7 @@ import sys
 import pandas as pd
 
 DATASETS = ["incb_narcotic_drugs", "who_mortality_db", "worldbank_population", "worldbank_gdp_per_capita", "euda_drd", "unodc_wdr_seizures",
-            "euda_edr_pages", "reitox_national_reports", "ihme_gbd", "health_canada_das", "wonder_pooled", "wonder_cvd_drug", "wonder_state_year_t404", "wonder_state_year_t404_2018_2024", "wonder_state_year_t401_t402", "nflis_dqs_heroin", "dea_arcos_retail", "acs_county_2012", "other_settings",
+            "euda_edr_pages", "reitox_national_reports", "ihme_gbd", "health_canada_das", "wonder_pooled", "wonder_cvd_drug", "wonder_state_year_t404", "wonder_state_year_t404_2018_2024", "wonder_state_year_t401_t402", "wonder_state_year_unspecified", "nflis_dqs_heroin", "dea_arcos_retail", "acs_county_2012", "other_settings",
             "eu_network_sources", "arcos_county", "wonder_county_year", "teds_a", "euda_statsbulletin_2023", "statcan_deaths_cause",
             "statcan_population", "canada_province_prescribing", "indiana_isp_lab_submissions", "galenianos_gavazza_2017_stride", "dea_dmp"]
 SHORT = {"United States of America": "USA", "United Kingdom": "UK", "China, Hong Kong SAR": "Hong Kong", "Netherlands (Kingdom of the)": "Netherlands"}
@@ -77,6 +77,8 @@ PLAIN_SOURCES = {  # A1: what each dataset is, in plain words; the retrieval dat
     "statcan_population": ("Population estimates on 1 July by province, table 17-10-0005-01", "Statistics Canada"),
     "wonder_state_year_t401_t402": ("CDC WONDER: heroin and prescription-opioid overdose deaths by state and year, 1999–2020",
                                     "Centers for Disease Control and Prevention"),
+    "wonder_state_year_unspecified": ("CDC WONDER: all drug overdose deaths, and those that name a drug, by state and year, 1999–2024",
+                                      "Centers for Disease Control and Prevention"),
     "nflis_dqs_heroin": ("National Forensic Laboratory Information System: heroin reports by state and half-year, 2010–26",
                          "US Drug Enforcement Administration"),
     "galenianos_gavazza_2017_stride": ("DEA System to Retrieve Information from Drug Evidence (STRIDE) records, 1981–2007, from Galenianos and Gavazza's replication package, under CC BY 4.0; aggregated by state here",
@@ -230,10 +232,12 @@ SOURCES = {
     "RAMethoxyacetyl2018": ("EMCDDA 2018, methoxyacetylfentanyl", "European Monitoring Centre for Drugs and Drug Addiction. Report on the risk assessment of methoxyacetylfentanyl. Luxembourg: Publications Office of the European Union, 2018."),
     # Cited in A4's European check; read among the downloaded sources's euda_edr_pages snapshots of 2026-11-09
     "EDR2025": ("European Drug Report 2025", "European Union Drugs Agency. European Drug Report 2025: trends and developments. Heroin and other opioids. Lisbon: EUDA, 2025. https://www.euda.europa.eu/publications/european-drug-report/2025/heroin-and-other-opioids_en (accessed Nov 9, 2026)."),
+    "NRS2025": ("National Records of Scotland 2025", "National Records of Scotland. Drug-related deaths in Scotland in 2024: data tables, table 3, drug misuse deaths by selected drugs reported, Scotland, 1996 to 2024. Edinburgh: NRS, 2025 (published Sept 2, 2025). https://www.nrscotland.gov.uk (accessed Nov 2, 2026). Contains public sector information licensed under the Open Government Licence v3.0."),
     "EDR2026": ("European Drug Report 2026", "European Union Drugs Agency. European Drug Report 2026: trends and developments. Drug-induced deaths. Lisbon: EUDA, 2026. https://www.euda.europa.eu/publications/european-drug-report/2026/drug-induced-deaths_en (accessed Nov 9, 2026)."),
 }
 A4_SOURCES = ["EDR2025", "EDR2026", "Pardo2019", "AbelOllo2025", "RACyclopropyl2018", "RAMethoxyacetyl2018",  # the last two in A3's opening
-              "GalenianosGavazza2020", "DEADMP", "CDC2008"]  # the STRIDE check in A8
+              "GalenianosGavazza2020", "DEADMP", "CDC2008",  # the STRIDE check in A8
+              "NRS2025"]  # Scotland's drug mix in A5
 KEY = re.compile(r"(" + "|".join(re.escape(k) for k in sorted(SOURCES, key=len, reverse=True)) + r")")
 
 

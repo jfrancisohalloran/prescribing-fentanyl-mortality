@@ -227,6 +227,9 @@ def main(out, paper):
     nw = pd.read_csv(out / "norway_national.csv").set_index("country")
     add("Norway, national drug-induced deaths per 100 000, all ages, 2010-12 and 2019-21", f"{nw.rate_2010_12['Norway']:.1f}, {nw.rate_2019_21['Norway']:.1f}",
         "norway_national.csv", "code/28; appendix A5")
+    ns = pd.read_csv(out / "scotland_nrs_drugs.csv", dtype={"years": str}).set_index("years").loc["2019-20"]
+    add("Scotland, drug misuse deaths naming fentanyls, 2019-20, National Records of Scotland's tables", f"{ns.share_fentanyls:.0%} ({int(ns.fentanyls)} of {int(ns['all'])})",
+        "scotland_nrs_drugs.csv", "code/45; appendix A5")
     sc = pd.read_csv(out / "fixed_span_scaled.csv")
     k = sc[(sc.term == "lrx") & sc.scaled_by_national_rate & (sc.model == "dispensing, arrival date")]
     add("Prescribing with arrival held, scaled by the national rate, by span and bound", "; ".join(

@@ -46,13 +46,18 @@ def scotland(out):
     e = t[t.window == "2019-20"].set_index("place")
     s, u = e.loc["Scotland"], e.loc["USA"]
     u21 = t[(t.window == "2019-21") & (t.place == "USA")].iloc[0]
+    n = pd.read_csv(out / "scotland_nrs_drugs.csv", dtype={"years": str}).set_index("years").loc["2019-20"]  # code/45
     return ["The WHO file lists Scotland separately, and the table sets it beside the USA, Canada and the rest of the UK on this paper's "
             "two definitions. A death that names several drugs is coded to an unspecified-drug category in some countries and to the "
             f"narcotic category in others: the narcotic codes hold {s.narcotic_share:.0%} of Scotland's drug poisonings and "
             f"{u.narcotic_share:.0%} of the USA's, where the unspecified codes hold {u.unspecified_share:.0%}. On the narcotic codes "
             f"Scotland's rate in 2019–20, {s.narcotics_per_100k:.1f} per 100 000, is above the USA's {u.narcotics_per_100k:.1f}; on all "
             f"drug poisoning the two are close, {s.drug_poisoning_per_100k:.1f} against {u.drug_poisoning_per_100k:.1f}, and the USA's "
-            f"rate over 2019–21 was {u21.drug_poisoning_per_100k:.1f}. The file holds Scotland to 2020.", "", md(tab), ""]
+            f"rate over 2019–21 was {u21.drug_poisoning_per_100k:.1f}. The file holds Scotland to 2020. National Records of Scotland's own "
+            f"tables, which name each drug found at death, give the mix in 2019–20: of {int(n['all'])} drug misuse deaths, "
+            f"{n.share_heroin_morphine:.0%} named heroin or morphine, {n.share_methadone:.0%} methadone, {n.share_street_benzodiazepine:.0%} "
+            f"street benzodiazepines and {n.share_fentanyls:.0%} fentanyls, {int(n.fentanyls)} deaths (National Records of Scotland 2025).",
+            "", md(tab), ""]
 
 
 def countries(out, r):
@@ -331,8 +336,144 @@ def stride(out):
             f"{ci(after.value, after.lo, after.hi)} on the log scale.", "", md(t3), ""]
 
 
+REVIEW_TERMS = {"lrx_pre:anyill": "Log prescribing × illicit supply", "lrx_pre": "Log prescribing", "lgdp": "Log GDP per capita",
+                "lrx": "Log dispensing", "za": "Arrival date", "white": "White-powder heroin market", "triplicate": "Triplicate state",
+                "named": "Share of drug deaths naming a drug", "rho": "Spearman correlation", "ratio": "Ratio", "rate": "Rate",
+                "difference": "Deaths per 100 000 a year", "slope after less slope before": "Slope after arrival less slope before fentanyl",
+                "range of estimates": "Range of estimates", "prescribing to mediator": "Log dispensing to the heroin measure",
+                "mediator to rate": "Heroin measure to the rate after arrival", "indirect": "Through the heroin measure",
+                "direct": "Log dispensing, heroin measure held", "lrx_x_after": "Log dispensing × share after arrival",
+                "lrx_x_2008-10": "Log dispensing × 2008–10", "lrx_x_2011-13": "Log dispensing × 2011–13",
+                "lrx_x_2014-16": "Log dispensing × 2014–16", "lrx_x_2017-19": "Log dispensing × 2017–19", "share": "Share", "p": "p"}
+
+
+def review_table(k, ratio=False):
+    def est(x):
+        if pd.isna(x.b):
+            return f"{x.lo:.2f} to {x.hi:.2f}".replace("-", "–")
+        if pd.isna(x.lo):
+            return f"{x.b:.2f}".replace("-", "–")
+        return ci(x.b, x.lo, x.hi) if not pd.isna(x.hi) else f"{x.b:.2f}".replace("-", "–")
+    cap = lambda s: s[0].upper() + s[1:]
+    t = pd.DataFrame({"Check": [cap(c).replace("-", "–") for c in k.check], "Sample or variant": [cap(str(s)).replace("-", "–") for s in k["sample"]],
+                      "Term": [REVIEW_TERMS[x] for x in k.term], "Estimate (95% CI)": [est(x) for x in k.itertuples()],
+                      "p": [pv(x) for x in k.p], "n": ["" if pd.isna(x) else str(int(x)) for x in k.n]})
+    if ratio:
+        t["Mortality ratio, 75th against 25th percentile of dispensing (95% CI)"] = [
+            n.split("dispensing ")[1].split(";")[0].replace("-", "–") if isinstance(n, str) and "ratio at" in n else "" for n in k.note]
+    return md(t)
+
+
+def review(out):
+    """Blocks from code/46, the checks an outside replication and review of version 47 asked for."""
+    r = pd.read_csv(out / "review_checks.csv")
+    g = lambda part, text: r[(r.part == part) & r.check.str.contains(text, regex=False)]
+    row = lambda part, text, sample, term=None: one(r[(r.part == part) & r.check.str.contains(text, regex=False) & r["sample"].str.contains(sample, regex=False)
+                                                      & (True if term is None else r.term.eq(term))], text + sample)
+    # A5: the UK's coding
+    uk = g("A", "United Kingdom, WHO file").set_index("sample")
+    a5 = [f"In the UK's WHO counts, narcotic-coded deaths fell from {int(uk.loc['2019'].b)} in 2019 to {int(uk.loc['2021'].b)} in 2021 while all drug "
+          f"poisoning rose from {int(uk.loc['2019'].lo)} to {int(uk.loc['2021'].lo)}, so the share coded to narcotics fell from {uk.loc['2019'].hi:.0%} to "
+          f"{uk.loc['2021'].hi:.0%}. The UK's narcotic-poisoning rate in 2019–21 and its change are lower for that shift in coding.", ""]
+    # A7: countries
+    e = row("A", "supply, change in narcotic poisoning", "without the five eastern")
+    pc = row("A", "supply, change in narcotic poisoning", "post-communist term")
+    w = row("A", "supply, change in narcotic poisoning", "weighted by population")
+    ab, abe = row("A", "absolute change", "all countries"), row("A", "absolute change", "without the five eastern")
+    su, asl = row("A", "change in suicide", "without the five eastern"), row("A", "change in assault", "without the five eastern")
+    rnd, loo, fl = row("A", "randomisation", "all countries"), row("A", "leaving one supply country out", "nine fits"), row("A", "smallest p the design allows", "15 heaviest")
+    kc = g("A", "constant added").set_index("sample")
+    k0, k25 = kc.loc["constant 0"], kc.loc["constant 0.25"]
+    gn, gd = row("A", "log narcotic poisoning 2019-21 on log prescribing", "51", "lrx_pre"), row("A", "log all drug poisoning 2019-21 on log prescribing", "51", "lrx_pre")
+    rn = row("A", "narcotic poisoning 2019-21, ratio at the 75th", "51")
+    top = row("A", "the 13 heaviest prescribers without a market", "13")
+    sn, sd = row("A", "Spearman of prescribing with narcotic poisoning 2019-21", "51"), row("A", "Spearman of prescribing with all drug poisoning 2019-21", "51")
+    a7 = ["An outside replication and review of this paper asked for the checks that follow. Five of the nine countries with illicit supply are in "
+          "eastern Europe, where prescribing was low and deaths from narcotic poisoning, suicide and assault fell or held after 2010. Without "
+          f"those five, the interaction of prescribing with illicit supply is {ci(e.b, e.lo, e.hi)} for narcotic poisoning, {ci(su.b, su.lo, su.hi)} for "
+          f"suicide and {ci(asl.b, asl.lo, asl.hi)} for assault: four western markets cannot estimate it. With a post-communist term and its "
+          f"interaction with prescribing added, it is {ci(pc.b, pc.lo, pc.hi)}; weighted by population, {ci(w.b, w.lo, w.hi)}. On the absolute change "
+          f"in deaths per 100 000 it is {ci(ab.b, ab.lo, ab.hi)}, and {ci(abe.b, abe.lo, abe.hi)} without the five. Leaving one supply country out, it "
+          f"ranges from {loo.lo:.2f} to {loo.hi:.2f}, and its lower limit falls below zero without "
+          f"{loo.note.split('zero without ')[1].replace(', United States of America', ' or the USA')}. Shuffling the nine supply labels across the 60 countries gives "
+          f"p={rnd.p:.3f}. Among the 15 heaviest prescribers, the level contrast of two countries against 13 gives p={fl.b:.3f}, which is the smallest "
+          "value that design allows: it restates that the USA and Canada rank first and second. The change is a log ratio with 0.05 per 100 000 "
+          f"added to each rate; the change contrast gives p={k0.p:.3f} with nothing added and p={k25.p:.3f} with 0.25 added.", "",
+          md_cap(review_table(pd.concat([g("A", "interaction"), g("A", "level contrast"), g("A", "constant added")]))), "",
+          f"Among the 51 countries without a market, mortality in 2019–21 rose with prescribing: Spearman {sn.b:.2f} for narcotic poisoning and "
+          f"{sd.b:.2f} for all drug poisoning. With GDP held, the slope of log mortality on log prescribing is {ci(gn.b, gn.lo, gn.hi)} and "
+          f"{ci(gd.b, gd.lo, gd.hi)}, a narcotic-poisoning rate {rn.b:.1f} times as high ({rn.lo:.1f} to {rn.hi:.1f}) at the 75th percentile of "
+          f"prescribing as at the 25th. The levels stayed far below North America's: the 13 heaviest prescribers without a market had a median of "
+          f"{top.b:.1f} per 100 000, from {top.lo:.2f} to {top.hi:.2f}, against {top.note.split('; ')[1].split()[-1]} in the USA and "
+          f"{top.note.split('; ')[0].split()[-1]} in Canada.", "", md_cap(review_table(g("A", "countries without a market"))), ""]
+    # A8: states
+    gs, gsd = row("B", "against all drug poisoning in 2008-10", "49 states"), row("B", "against all drug poisoning in 2008-10", "without DC")
+    go, ch = row("B", "against 2008-10, state counts", "49 states"), row("B", "zero is a rise in proportion", "49 states")
+    pr, wt, lo1 = row("B", "if the slope after arrival equalled", "49"), row("B", "weighted by population", "49"), row("B", "leaving one state out", "49 fits")
+    sp = row("B", "with a Fisher interval", "49")
+    y1, y2 = row("B", "around the arrival year", "year before arrival against two"), row("B", "around the arrival year", "arrival year against the year before")
+    pz, pw_, tz = row("B", "dates moved three years earlier", "49", "za"), row("B", "dates moved three years earlier", "49", "white"), row("B", "the paper's dates", "49", "za")
+    nm_, na_, nl = row("B", "median and range across states", "49"), row("B", "Spearman with arrival date", "49"), row("B", "the share naming a drug held", "49", "lrx")
+    a8 = ["The same review asked what the state estimate rules out. If fentanyl multiplied the deaths of a population that prescribing had "
+          "enlarged, the slope of mortality on dispensing after arrival would equal the slope before fentanyl, and mortality at the 75th "
+          f"percentile of dispensing would be {pr.b:.2f} times that at the 25th; if supply alone set the rise, the slope would fall towards zero. "
+          f"The synthetic-opioid slope after arrival less the 2008–10 slope of all drug poisoning is {ci(gs.b, gs.lo, gs.hi)}, and {ci(gsd.b, gsd.lo, gsd.hi)} "
+          f"without the District of Columbia. On all drug poisoning for both periods, from counts by state, the difference is {ci(go.b, go.lo, go.hi)}, "
+          f"and the change from the three years before arrival to the three after it has a slope of {ci(ch.b, ch.lo, ch.hi)}, where zero is a rise in "
+          "proportion to the earlier level. The state estimates do not separate the two readings. "
+          f"Weighted by population the main estimate is {ci(wt.b, wt.lo, wt.hi)}; leaving one state out it ranges from {lo1.lo:.2f} to {lo1.hi:.2f}, "
+          f"the highest being the one without the District. The correlation of dispensing with arrival date, {sp.b:.2f}, has an interval of "
+          f"{sp.lo:.2f} to {sp.hi:.2f}, so a moderate association is not excluded.".replace("-0.", "–0."), "",
+          "Arrival is dated from laboratory reports, which may follow deaths. The synthetic-opioid death rate in the year before the arrival year "
+          f"was a median {y1.b:.1f} times that of two years before, and in the arrival year {y2.b:.1f} times that of the year before: deaths were "
+          "already rising when the laboratories' share crossed the threshold, so the date marks a point on the rise and not its start. With every "
+          f"date moved three years earlier, the arrival term falls from {tz.b:.2f} to {pz.b:.2f}, while the white-powder term stays at "
+          f"{ci(pw_.b, pw_.lo, pw_.hi)}: white-powder states had more synthetic-opioid deaths before their dated arrival too. The share of drug deaths "
+          f"that name a drug, a median {nm_.b:.0%} in 2014–20 and from {nm_.lo:.0%} to {nm_.hi:.0%}, was higher in states reached earlier "
+          f"(Spearman {na_.b:.2f}); with it held, the main estimate is {ci(nl.b, nl.lo, nl.hi)}.".replace("-0.", "–0."), "",
+          md_cap(review_table(r[(r.part == "B") & ~r.check.str.contains("mediation|triplicate")])), ""]
+    # A9: the triplicate gaps on one scale
+    t08, tsyn, tod = row("B", "triplicate states against the rest", "2008-10"), row("B", "triplicate states against the rest", "synthetic-opioid rate"), \
+        row("B", "triplicate states against the rest", "all drug poisoning, years 1-3")
+    a9 = ["The triplicate gaps by window are changes against 1995–98, and the difference after arrival is a difference in level, so the two are not on "
+          f"one scale. In levels, the triplicate states' log all drug poisoning rate was {ci(t08.b, t08.lo, t08.hi)} against the rest in 2008–10. After "
+          f"arrival the difference is {ci(tsyn.b, tsyn.lo, tsyn.hi)} for synthetic opioids and {ci(tod.b, tod.lo, tod.hi)} for all drug poisoning; "
+          "neither interval excludes the earlier gap.", "", md_cap(review_table(g("B", "triplicate states against the rest"))), ""]
+    # A10: counties
+    nw, e17, stk = row("C", "share of the window after arrival", "without dispensing-by-window"), row("C", "share of the window after arrival", "states reached by 2017"), \
+        row("C", "share of the window after arrival", "stacked")
+    rt = lambda x: x.note.split("dispensing ")[1].split(";")[0].replace("-", "–")
+    gw = g("C", "within-state dispensing gradient").set_index("term")
+    uw, ww = row("C", "change in all drug poisoning", "unweighted"), row("C", "change in all drug poisoning", "weighted by population")
+    a10 = ["The review asked how far the county estimate depends on its design. The model holds dispensing-by-window effects fixed, so it is "
+           "identified by the different dates at which states were reached, and states already reached serve as controls. Without those effects the "
+           f"ratio is {rt(nw)}; on the 31 states reached by 2017 it is {rt(e17)}; and in a stacked design, where each group of states reached within "
+           f"the panel is set only against the states reached in 2020–21, it is {rt(stk)}. The within-state gradient of overdose mortality on "
+           f"dispensing, against 2005–07, was {gw.loc['lrx_x_2008-10'].b:.2f} in 2008–10, {gw.loc['lrx_x_2011-13'].b:.2f} in 2011–13, "
+           f"{gw.loc['lrx_x_2014-16'].b:.2f} in 2014–16 and {gw.loc['lrx_x_2017-19'].b:.2f} in 2017–19: it rose before fentanyl and fell back as "
+           f"fentanyl spread. The change of {ww.b:.1f} deaths per 100 000 a year is weighted by population; unweighted, it is {ci(uw.b, uw.lo, uw.hi, 1)}.", "",
+           md_cap(review_table(r[r.part == "C"], ratio=True)), ""]
+    # A12: mediation through heroin
+    i1, i9 = row("B", "mediation: prescribing to the growth", "at 1", "indirect"), row("B", "mediation: prescribing to the growth", "at 9", "indirect")
+    a12 = ["Prescribing predicted the growth of heroin deaths before arrival, so its effect could run through heroin. With arrival held, the part of "
+           f"the prescribing slope that runs through that growth is {ci(i1.b, i1.lo, i1.hi)} with hidden counts at one and {ci(i9.b, i9.lo, i9.hi)} at nine, "
+           "by a percentile bootstrap of states: the path is open, and these data neither establish nor exclude it.", "",
+           md_cap(review_table(g("B", "mediation"))), ""]
+    return {"A5": a5, "A7": a7, "A8": a8, "A9": a9, "A10": a10, "A12": a12}
+
+
+T_INT = "lrx_pre:anyill"
+
+
+def md_cap(table):
+    return table
+
+
 def sections(out):
     out = pathlib.Path(out)
     r = pd.read_csv(out / "further_checks.csv", dtype={"item": str})
-    return {"A5": scotland(out), "A7": countries(out, r) + dose_range(out), "A8": states_absolute(r) + stride(out), "A9": arrival_dates(r),
-            "A10": counties(r) + distress_counties(out), "A12": heroin(out)}
+    s = {"A5": scotland(out), "A7": countries(out, r) + dose_range(out), "A8": states_absolute(r) + stride(out), "A9": arrival_dates(r),
+         "A10": counties(r) + distress_counties(out), "A12": heroin(out)}
+    for k, block in review(out).items():
+        s[k] = s[k] + block
+    return s

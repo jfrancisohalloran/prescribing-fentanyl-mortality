@@ -32,6 +32,8 @@ python3 code/40_scotland_composition.py out $R/who_mortality_db/<date>
 python3 code/41_heroin_rx_deaths.py . $R/wonder_state_year_t404/<date> $R/wonder_state_year_t401_t402/<date>
 python3 code/43_dose_range.py out inputs/1a_out <arcos county file> $R/wonder_pooled/<date>
 python3 code/44_stride_heroin.py out <folder holding 20150540_data> inputs $R/wonder_state_year_t404/<date> $R/wonder_state_year_t401_t402/<date>
+python3 code/45_nrs_drug_mix.py out <folder holding National Records of Scotland's nrs_drug-related-deaths-data.xlsx>
+python3 code/46_review_checks.py out inputs/1a_out <arcos county file> $R/wonder_pooled/<date> $R/wonder_state_year_t404/<date> $R/wonder_state_year_t401_t402/<date> $R/wonder_state_year_unspecified/<date>
 python3 code/12_figures.py out figures
 python3 code/13_numbers.py out paper
 python3 code/14_tables.py out paper

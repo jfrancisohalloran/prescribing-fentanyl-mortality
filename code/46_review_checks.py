@@ -1,0 +1,355 @@
+"""Checks asked for by an outside replication and review of version 47. Set after the paper's results were seen; every variant fitted is
+written out. Only estimates are written, never a count of deaths from CDC WONDER.
+
+  A  Countries. The interaction of prescribing with illicit supply, for narcotic poisoning, suicide and assault: without the five
+     eastern European supply countries; with a post-communist term and its interaction with prescribing; weighted by population; on
+     the absolute change; leaving one supply country out; by randomisation of the supply labels; and by the constant added before
+     logging. The smallest p-value a two-against-13 rank test can give. The prescribing gradient in 2019-21 levels among the 51
+     countries without a market, with GDP held.
+  B  States. The estimate after arrival against the gradient before fentanyl, on the paper's outcomes and on all drug poisoning for
+     both; the interval of the correlation of prescribing with arrival; deaths around the arrival year; dates moved three years
+     earlier; mediation through the growth of heroin deaths; the triplicate gaps on one scale; drug deaths with no drug named.
+  C  Counties. The main model without dispensing-by-window effects; on the states reached by 2017; the within-state gradient by
+     window; a stacked design whose only controls are states not reached within the panel; the unweighted change in deaths.
+
+Writes out/review_checks.csv.
+
+  python3 code/46_review_checks.py <out> <1a_out> <arcos county file> <wonder_pooled date folder> <wonder_state_year_t404 date folder>
+      <wonder_state_year_t401_t402 date folder> <wonder_state_year_unspecified date folder>
+"""
+import importlib.util
+import pathlib
+import sys
+from math import atanh, comb, sqrt, tanh
+
+import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+from scipy.stats import mannwhitneyu, norm, spearmanr
+
+HERE = pathlib.Path(__file__).resolve().parent
+EAST = ["Estonia", "Latvia", "Lithuania", "Bulgaria", "Slovakia"]  # the supply countries of eastern Europe
+POSTCOM = set(EAST) | {"Czechia", "Hungary", "Poland", "Romania", "Slovenia", "Croatia", "Serbia", "North Macedonia",
+                       "Republic of Moldova", "Georgia", "Kyrgyzstan", "Uzbekistan"}
+T = "lrx_pre:anyill"
+RES = []
+
+
+def load(name, file):
+    spec = importlib.util.spec_from_file_location(name, HERE / file)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def add(part, check, sample, term="", b=np.nan, lo=np.nan, hi=np.nan, p=np.nan, n=np.nan, note=""):
+    RES.append(dict(part=part, check=check, sample=sample, term=term, b=b, lo=lo, hi=hi, p=p, n=n, note=note))
+
+
+def ols(part, check, sample, formula, data, term, cov="HC3", note="", **kw):
+    r = (smf.wls(formula, data=data, **kw) if "weights" in kw else smf.ols(formula, data=data)).fit(cov_type=cov)
+    ci = r.conf_int().loc[term]
+    add(part, check, sample, term, r.params[term], ci[0], ci[1], r.pvalues[term], int(r.nobs), note)
+    return r
+
+
+# ------------------------------------------------------------------------------------------------------------------ A countries
+def countries(out):
+    m = pd.read_csv(out / "tests_countries.csv")
+    x = pd.read_csv(out / "external_countries.csv")[["country", "selfharm_chg", "assault_chg"]]
+    m = m.merge(x, on="country", how="left", validate="1:1")
+    m["postcom"] = m.country.isin(POSTCOM).astype(int)
+    assert set(EAST) <= set(m.country[m.anyill == 1]) and int(m.anyill.sum()) == 9
+    m["narc_abs"] = m.narc_1921 - m.narc_1012
+    f = "{y} ~ lrx_pre * anyill + lgdp"
+    for y, lab in (("narc_change", "narcotic poisoning"), ("selfharm_chg", "suicide"), ("assault_chg", "assault")):
+        d = m.dropna(subset=[y])
+        chk = f"interaction of log prescribing with illicit supply, change in {lab}"
+        ols("A", chk, "all countries", f.format(y=y), d, T)
+        ols("A", chk, "without the five eastern European supply countries", f.format(y=y), d[~d.country.isin(EAST)], T)
+        ols("A", chk, "post-communist term and its interaction with prescribing added", f"{y} ~ lrx_pre * anyill + lrx_pre * postcom + lgdp", d, T)
+        ols("A", chk, "without the 17 post-communist countries", f.format(y=y), d[d.postcom == 0], T)
+        ols("A", chk, "weighted by population", f.format(y=y), d, T, weights=d.pop_1012)
+    r0 = smf.ols(f.format(y="narc_change"), data=m).fit()
+    assert abs(r0.params[T] - 0.275) < 0.001, r0.params[T]
+    chk = "interaction of log prescribing with illicit supply, absolute change in narcotic poisoning per 100 000"
+    ols("A", chk, "all countries", "narc_abs ~ lrx_pre * anyill + lgdp", m, T)
+    ols("A", chk, "without the five eastern European supply countries", "narc_abs ~ lrx_pre * anyill + lgdp", m[~m.country.isin(EAST)], T)
+    loo = {c: smf.ols(f.format(y="narc_change"), data=m[m.country != c]).fit(cov_type="HC3") for c in m.country[m.anyill == 1]}
+    b = {c: r.params[T] for c, r in loo.items()}
+    lows = {c: r.conf_int().loc[T, 0] for c, r in loo.items()}
+    add("A", "interaction, change in narcotic poisoning, leaving one supply country out", "nine fits", "range of estimates", lo=min(b.values()),
+        hi=max(b.values()), n=9, note=f"lowest without {min(b, key=b.get)}, highest without {max(b, key=b.get)}; lower limit below zero without "
+        + ", ".join(sorted(c for c, v in lows.items() if v < 0)))
+    # randomisation: the nine supply labels shuffled across the 60 countries
+    rng = np.random.default_rng(20261204)
+    y, lrx, lg, lab = (m[c].to_numpy(float) for c in ("narc_change", "lrx_pre", "lgdp", "anyill"))
+    draws = np.empty(20000)
+    for i in range(len(draws)):
+        a = rng.permutation(lab)
+        X = np.column_stack([np.ones(len(y)), lrx, a, lg, lrx * a])
+        draws[i] = np.linalg.lstsq(X, y, rcond=None)[0][4]
+    add("A", "interaction, change in narcotic poisoning, randomisation of the nine supply labels, 20 000 shuffles", "all countries", T,
+        b=r0.params[T], p=float(np.mean(np.abs(draws) >= abs(r0.params[T]))), n=60)
+    h = m.sort_values("rx_pre", ascending=False).head(15)
+    na = h.country.isin(["United States of America", "Canada"])
+    add("A", "level contrast among the 15 heaviest prescribers, two countries against 13: exact p, and the smallest p the design allows",
+        "15 heaviest", "p", b=mannwhitneyu(h[na].narc_1921, h[~na].narc_1921, method="exact").pvalue, lo=2 / comb(15, 2), n=15,
+        note="b is the paper's p, lo the smallest attainable")
+    for k in (0, 0.01, 0.05, 0.1, 0.25):
+        c = np.log((m.narc_1921 + k) / (m.narc_1012 + k))
+        d = m.assign(c=c)
+        r = smf.ols("c ~ lrx_pre * anyill + lgdp", data=d).fit(cov_type="HC3")
+        hh = d.loc[h.index]
+        add("A", "constant added to each rate before logging: the interaction, and the change contrast among the 15 heaviest", f"constant {k}",
+            T, r.params[T], *r.conf_int().loc[T], p=mannwhitneyu(hh[hh.anyill == 1].c, hh[hh.anyill == 0].c, method="exact").pvalue, n=60,
+            note="p is the exact Mann-Whitney p of the change contrast, four against 11")
+    # the gradient without a market
+    nm = m[m.anyill == 0].copy()
+    for col, lab in (("narc_1921", "narcotic poisoning 2019-21"), ("narc_1012", "narcotic poisoning 2010-12"), ("drug_1921", "all drug poisoning 2019-21")):
+        rho, p = spearmanr(nm.rx_pre, nm[col])
+        add("A", f"countries without a market: Spearman of prescribing with {lab}", "51 countries", "rho", rho, p=p, n=len(nm))
+        nm["ly"] = np.log(nm[col] + 0.05)
+        r = ols("A", f"countries without a market: log {lab} on log prescribing, GDP held", "51 countries", "ly ~ lrx_pre + lgdp", nm, "lrx_pre")
+        ols("A", f"countries without a market: log {lab} on log prescribing, GDP held", "51 countries", "ly ~ lrx_pre + lgdp", nm, "lgdp")
+        q25, q75 = np.percentile(nm.rx_pre, [25, 75])
+        add("A", f"countries without a market: {lab}, ratio at the 75th against the 25th percentile of prescribing, GDP held", "51 countries",
+            "ratio", np.exp(r.params.lrx_pre * np.log(q75 / q25)), np.exp(r.conf_int().loc["lrx_pre", 0] * np.log(q75 / q25)),
+            np.exp(r.conf_int().loc["lrx_pre", 1] * np.log(q75 / q25)), n=len(nm), note=f"percentiles {q25:.0f} and {q75:.0f} S-DDD")
+    top = nm.sort_values("rx_pre", ascending=False).head(13)
+    add("A", "narcotic poisoning per 100 000, 2019-21: the 13 heaviest prescribers without a market, median and range; USA and Canada in the note",
+        "13 countries", "rate", top.narc_1921.median(), top.narc_1921.min(), top.narc_1921.max(), n=13,
+        note="; ".join(f"{c} {v:.1f}" for c, v in m[m.country.isin(['United States of America', 'Canada'])][["country", "narc_1921"]].to_numpy()))
+    w = pd.read_csv(out / "who_drug_deaths_country_year.csv")
+    name = next(c for c in w.columns if w[c].astype(str).str.contains("United Kingdom").any())
+    uk = w[w[name].astype(str).str.fullmatch("United Kingdom") & w.Year.between(2018, 2021)]
+    ncol = next(c for c in w.columns if c.lower().startswith("narc") and "per" not in c.lower())
+    dcol = next(c for c in w.columns if c.lower().startswith("drug") and "per" not in c.lower())
+    for r in uk.itertuples():
+        add("A", "United Kingdom, WHO file: narcotic-coded deaths, all drug poisoning, and the narcotic share", str(r.Year), "deaths",
+            getattr(r, ncol), getattr(r, dcol), getattr(r, ncol) / getattr(r, dcol), note="b narcotic-coded, lo all drug poisoning, hi share")
+    return m
+
+
+# -------------------------------------------------------------------------------------------------------------------- B states
+def read_export(path):
+    """A CDC WONDER export by state and year, as saved from the results page."""
+    a = pd.read_csv(path, sep="\t", dtype=str)
+    a.columns = [c.strip('"') for c in a.columns]
+    code = next(c for c in a.columns if c.endswith("State Code") or c.endswith("Code") and "State" in c)
+    a = a[a[code].notna() & a["Year Code"].notna()]
+    k = pd.DataFrame(dict(st=a[code].str.strip('"').astype(int), year=a["Year Code"].str.strip('"').str[:4].astype(int),
+                          d=pd.to_numeric(a.Deaths.str.replace(",", ""), errors="coerce"),
+                          pop=pd.to_numeric(a.Population.str.replace(",", ""), errors="coerce")))
+    return k
+
+
+def all_overdose(folder, kind):
+    a = read_export(folder / f"wonder_overdose_{kind}_state_year_1999_2020.tsv")
+    b = read_export(folder / f"wonder_overdose_{kind}_state_year_2018_2024.tsv")
+    return pd.concat([a[a.year <= 2020], b[b.year >= 2021]]).set_index(["st", "year"]).sort_index()
+
+
+def rate(p, st, y0, y1, col="d"):
+    k = p.loc[(st, slice(y0, y1)), :]
+    if len(k) < y1 - y0 + 1 or k[col].isna().any():
+        return np.nan
+    return k[col].sum() / k["pop"].sum() * 1e5
+
+
+def stacked_gap(s, y_before, y_after, label, sample):
+    """The prescribing slope after arrival less the slope before fentanyl, both estimated, errors clustered by state."""
+    a = s[["st", "lrx", "za"]].assign(y=s[y_before], post=0)
+    b = s[["st", "lrx", "za"]].assign(y=s[y_after], post=1)
+    d = pd.concat([a, b]).dropna(subset=["y"])
+    r = smf.ols("y ~ post + lrx + post:lrx + post:za", data=d).fit(cov_type="cluster", cov_kwds={"groups": d.st})
+    ci = r.conf_int().loc["post:lrx"]
+    add("B", label, sample, "slope after less slope before", r.params["post:lrx"], ci[0], ci[1], r.pvalues["post:lrx"], int(d.st.nunique()),
+        note=f"slope before {r.params['lrx']:.2f}; slope after, arrival held, {r.params['lrx'] + r.params['post:lrx']:.2f}")
+
+
+def states(out, d77, dnew, dall):
+    c39, c41 = load("c39", "39_further_checks.py"), load("c41", "41_heroin_rx_deaths.py")
+    syn = c39.state_rates(d77)
+    s = pd.read_csv(out / "alpert_rerun_frame.csv")
+    s["Y"] = np.floor(s.arrival).astype(int)
+    s["lrate13"] = np.log([c39.span_rate(syn, r.st, r.Y + 1, r.Y + 3) for r in s.itertuples()])
+    main = smf.ols("lrate13 ~ lrx + za", data=s).fit(cov_type="HC3")
+    assert abs(main.params.lrx - 0.369) < 0.001
+    s["lod0810"] = np.log(s["od_2008-10"])
+    g = smf.ols("lod0810 ~ lrx", data=s).fit(cov_type="HC3")
+    assert abs(g.params.lrx - 0.64) < 0.01, g.params.lrx
+    q25, q75 = np.percentile(s.rx, [25, 75])
+    iqr = np.log(q75 / q25)
+    stacked_gap(s, "lod0810", "lrate13", "synthetic-opioid rate in years 1-3 after arrival against all drug poisoning in 2008-10: difference of the prescribing slopes",
+                "49 states")
+    stacked_gap(s[s.state != "DC"], "lod0810", "lrate13",
+                "synthetic-opioid rate in years 1-3 after arrival against all drug poisoning in 2008-10: difference of the prescribing slopes", "without DC")
+    od = all_overdose(dall, "all")
+    s["lod13"] = np.log([rate(od, r.st, r.Y + 1, r.Y + 3) for r in s.itertuples()])
+    s["lod0810s"] = np.log([rate(od, r.st, 2008, 2010) for r in s.itertuples()])
+    s["lodpre"] = np.log([rate(od, r.st, r.Y - 3, r.Y - 1) for r in s.itertuples()])
+    for sm, lab in ((s, "49 states"), (s[s.state != "DC"], "without DC")):
+        stacked_gap(sm, "lod0810s", "lod13", "all drug poisoning in years 1-3 after arrival against 2008-10, state counts: difference of the prescribing slopes", lab)
+        d = sm.assign(ch=sm.lod13 - sm.lodpre)
+        ols("B", "all drug poisoning, log change from the three years before arrival to years 1-3 after it, on log dispensing with arrival held; "
+            "zero is a rise in proportion to the earlier level", lab, "ch ~ lrx + za", d, "lrx")
+        ols("B", "all drug poisoning, log rate in years 1-3 after arrival, on log dispensing with arrival held", lab, "lod13 ~ lrx + za", d, "lrx")
+    add("B", "mortality ratio, 75th against 25th percentile of state dispensing, if the slope after arrival equalled the slope before fentanyl",
+        "49 states", "ratio", np.exp(g.params.lrx * iqr), note=f"slope before {g.params.lrx:.2f}; the paper's interval for the ratio after arrival is "
+        f"{np.exp(main.conf_int().loc['lrx', 0] * iqr):.2f} to {np.exp(main.conf_int().loc['lrx', 1] * iqr):.2f}")
+    s["pw"] = [syn.loc[(st, slice(2014, 2020)), "pop"].mean() for st in s.st]
+    ols("B", "synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival held, weighted by population", "49 states",
+        "lrate13 ~ lrx + za", s, "lrx", weights=s.pw)
+    loo = pd.read_csv(out / "state_leave_one_out.csv")
+    loo = loo[(loo.bound == 1) & (loo.left_out != "none")]
+    add("B", "synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival held, leaving one state out", "49 fits", "range of estimates",
+        lo=loo.b.min(), hi=loo.b.max(), n=len(loo), note=f"lowest without {loo.loc[loo.b.idxmin(), 'left_out']}, highest without {loo.loc[loo.b.idxmax(), 'left_out']}")
+    rho, p = spearmanr(s.rx, s.arrival)
+    z, se = atanh(rho), 1.06 / sqrt(len(s) - 3)
+    add("B", "Spearman of dispensing with arrival date, with a Fisher interval", "49 states", "rho", rho, tanh(z - 1.96 * se), tanh(z + 1.96 * se), p, len(s))
+    # deaths around the arrival year: do they rise before the laboratories' date?
+    for a0, b0, lab in ((-2, -1, "year before arrival against two years before"), (-1, 0, "arrival year against the year before"),
+                        (0, 1, "year after arrival against the arrival year")):
+        v = np.array([c39.span_rate(syn, r.st, r.Y + b0, r.Y + b0, strict=False) / c39.span_rate(syn, r.st, r.Y + a0, r.Y + a0, strict=False)
+                      for r in s.itertuples()])
+        add("B", "synthetic-opioid death rate around the arrival year, ratio of one year to the year before: median and quartiles across states", lab,
+            "ratio", np.median(v), np.percentile(v, 25), np.percentile(v, 75), n=len(v), note="hidden counts at five")
+    rho, p = spearmanr([c39.span_rate(syn, st, 2011, 2013, strict=False) for st in s.st], s.arrival)
+    add("B", "Spearman of the synthetic-opioid rate in 2011-13 with arrival date", "49 states", "rho", rho, p=p, n=len(s), note="hidden counts at five")
+    # dates moved three years earlier
+    s["lrate_pl"] = np.log([c39.span_rate(syn, r.st, r.Y - 2, r.Y, strict=False) for r in s.itertuples()])
+    for f, t in (("lrate_pl ~ lrx + za", "lrx"), ("lrate_pl ~ lrx + za", "za"), ("lrate_pl ~ lrx + za + white", "white")):
+        ols("B", "dates moved three years earlier: log synthetic-opioid rate over the three years ending in the arrival year", "49 states", f, s, t,
+            note="hidden counts at five")
+    for f, t in (("lrate13 ~ lrx + za", "za"), ("lrate13 ~ lrx + za + white", "white")):
+        ols("B", "the paper's dates: log synthetic-opioid rate in years 1-3 after arrival", "49 states", f, s, t)
+    # mediation through the growth of heroin deaths before arrival
+    rng = np.random.default_rng(20261204)
+    for bound in (1, 9):
+        her = c41.read(pathlib.Path(dnew) / "wonder_t401_state_year_1999_2020.tsv", bound)
+        k = s.copy()
+        k["her_pre"] = [c41.span(her, r.st, r.Y - 3, r.Y - 1)[0] for r in k.itertuples()]
+        k["her_base"] = [c41.span(her, r.st, 2009, 2011)[0] for r in k.itertuples()]
+        k["hg"], k["lhp"] = np.log(k.her_pre / k.her_base), np.log(k.her_pre)
+        k = k.dropna(subset=["hg"])
+        for med, lab in (("hg", "growth of heroin deaths, 2009-11 to the three years before arrival"), ("lhp", "level of heroin deaths in the three years before arrival")):
+            def parts(d):
+                a = smf.ols(f"{med} ~ lrx", data=d).fit().params.lrx
+                r = smf.ols(f"lrate13 ~ lrx + za + {med}", data=d).fit()
+                return a, r.params[med], a * r.params[med], r.params.lrx
+            a, b, ind, direct = parts(k)
+            bs = np.array([parts(k.iloc[rng.integers(0, len(k), len(k))]) for _ in range(2000)])
+            chk = f"mediation: prescribing to the {lab}, to the synthetic-opioid rate in years 1-3 after arrival, arrival held"
+            for nm, v, j in (("prescribing to mediator", a, 0), ("mediator to rate", b, 1), ("indirect", ind, 2), ("direct", direct, 3)):
+                add("B", chk, f"hidden counts at {bound}", nm, v, *np.percentile(bs[:, j], [2.5, 97.5]), n=len(k), note="percentile bootstrap of states, 2000 draws")
+    # the triplicate gaps on one scale: levels of log all drug poisoning by window, and the synthetic-opioid rate after arrival
+    for wdw in ("od_2008-10", "od_2011-13", "od_2017-19"):
+        d = s.assign(y=np.log(s[wdw]))
+        ols("B", "triplicate states against the rest, difference in log level", f"all drug poisoning, {wdw[3:]}", "y ~ triplicate", d, "triplicate")
+    ols("B", "triplicate states against the rest, difference in log level", "synthetic-opioid rate, years 1-3 after arrival, arrival held",
+        "lrate13 ~ triplicate + za", s, "triplicate")
+    ols("B", "triplicate states against the rest, difference in log level", "all drug poisoning, years 1-3 after arrival, arrival held",
+        "lod13 ~ triplicate + za", s, "triplicate")
+    # drug deaths with no drug named
+    nmd = all_overdose(dall, "drug_named")
+    s["named"] = [nmd.loc[(st, slice(2014, 2020)), "d"].sum() / od.loc[(st, slice(2014, 2020)), "d"].sum() for st in s.st]
+    add("B", "share of drug deaths that name a drug, 2014-20: median and range across states", "49 states", "share", s.named.median(), s.named.min(), s.named.max(), n=len(s))
+    for col, lab in (("rx", "dispensing"), ("arrival", "arrival date")):
+        rho, p = spearmanr(s.named, s[col])
+        add("B", f"share of drug deaths that name a drug, 2014-20: Spearman with {lab}", "49 states", "rho", rho, p=p, n=len(s))
+    ols("B", "synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival and the share naming a drug held", "49 states",
+        "lrate13 ~ lrx + za + named", s, "lrx")
+    ols("B", "synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival and the share naming a drug held", "49 states",
+        "lrate13 ~ lrx + za + named", s, "named")
+
+
+# ------------------------------------------------------------------------------------------------------------------ C counties
+def county_fit(c33, p, X, names, label, sample, iqr, group=None, keep_prefix=("lrx_x_after",)):
+    protect = {n for n in names if n.startswith(keep_prefix)}
+    grp = p.fips.to_numpy() if group is None else group
+    keep, lost = c33.independent_columns(X, grp, names, protect)
+    X, names = X[:, keep], [names[j] for j in keep]
+    y, off = p.deaths.to_numpy(float), np.log(p.population.to_numpy(float))
+    b, V, it, conv, G = c33.fit_ppml(y, off, X, grp, p.cl.to_numpy())
+    assert conv, label
+    for j, nm in enumerate(names):
+        if nm.startswith("fe_") or not nm.startswith(keep_prefix):
+            continue
+        se = np.sqrt(V[j, j])
+        add("C", label, sample, nm, b[j], b[j] - 1.96 * se, b[j] + 1.96 * se, 2 * norm.sf(abs(b[j] / se)), p.fips.nunique(),
+            note=f"ratio at the 75th against the 25th percentile of dispensing {np.exp(b[j] * iqr):.3f} ({np.exp((b[j] - 1.96 * se) * iqr):.3f} to "
+                 f"{np.exp((b[j] + 1.96 * se) * iqr):.3f}); states {G}")
+    return dict(zip(names, b))
+
+
+def counties(onea, arcos, wonder):
+    c33 = load("c33", "33_county_arrival.py")
+    cb = c33.counties(onea, arcos)
+    cb = cb[cb.rx_missing == 0].copy()
+    p25, p75 = np.percentile(cb.rx, [25, 75])
+    iqr = np.log(p75 / p25)
+    p, _ = c33.informative(c33.panel(cb, pathlib.Path(wonder), 5))
+    p["cl"] = p.st
+    chk = "county overdose deaths by window, Poisson, hidden counts at five: log dispensing by the share of the window after arrival"
+    X, names = c33.design(p, "lrx", [("lrx_x_after", p.lrx * p.after)])
+    b = county_fit(c33, p, X, names, chk, "the paper's model", iqr)
+    assert abs(np.exp(b["lrx_x_after"] * iqr) - 0.975) < 0.002, b["lrx_x_after"]
+    drop = [j for j, n in enumerate(names) if n.startswith("lrx_x_20")]
+    keep = [j for j in range(len(names)) if j not in drop]
+    county_fit(c33, p, X[:, keep], [names[j] for j in keep], chk, "without dispensing-by-window effects", iqr)
+    e = p[p.A <= 2017].copy()
+    Xe, ne = c33.design(e, "lrx", [("lrx_x_after", e.lrx * e.after)])
+    county_fit(c33, e, Xe, ne, chk, "states reached by 2017", iqr)
+    Xg, ng = c33.design(p, "lrx", [])
+    county_fit(c33, p, Xg, ng, "county overdose deaths by window, Poisson, hidden counts at five: the within-state dispensing gradient by window, "
+               "against 2005-07", "all states, without the arrival term", iqr, keep_prefix=("lrx_x_20",))
+    # stacked: each cohort of states reached within the panel against the states reached in 2020-21, which the panel never sees reached
+    never = p[p.c == 6]
+    stacks = []
+    for k, c in enumerate((4, 5), start=1):
+        d = pd.concat([p[p.c == c], never]).copy()
+        d["stk"] = k
+        stacks.append(d)
+        Xs, ns = c33.design(d, "lrx", [("lrx_x_after", d.lrx * d.after)])
+        county_fit(c33, d, Xs, ns, chk, f"states reached in {'2014-16' if c == 4 else '2017-19'} against states reached in 2020-21 only", iqr)
+    d = pd.concat(stacks, ignore_index=True)
+    d["cl"] = d.st
+    d["st"] = d.st + 100 * d.stk
+    for k in (1, 2):
+        d[f"lrx_s{k}"] = d.lrx * (d.stk == k)
+    Xs, ns = c33.design(d, "lrx_s1", [("lrx_x_after", d.lrx * d.after)], fe_extra=("lrx_s2",))
+    county_fit(c33, d, Xs, ns, chk, "stacked: both cohorts, each against states reached in 2020-21 only, with its own effects", iqr,
+               group=(d.fips.astype(int) + 100000 * d.stk).to_numpy())
+    # the additive gap, unweighted
+    w = {}
+    for win in ("2008-10", "2017-19"):
+        q = c33.read_wonder(pathlib.Path(wonder) / f"{c33.WFILE[win]}_county.tsv", 5)[["fips", "deaths", "population"]]
+        w[win] = q.assign(rate=q.deaths / q.population * 1e5).set_index("fips")
+    k = cb[["fips", "st", "lrx"]].copy()
+    k["change"] = k.fips.map(w["2017-19"].rate) - k.fips.map(w["2008-10"].rate)
+    k["pw"] = k.fips.map(w["2017-19"].population)
+    k = k.dropna(subset=["change", "pw"])
+    for lab, kw in (("weighted by population, as the paper reports", dict(weights=k.pw)), ("unweighted", {})):
+        r = (smf.wls("change ~ lrx + C(st)", data=k, **kw) if kw else smf.ols("change ~ lrx + C(st)", data=k)).fit(
+            cov_type="cluster", cov_kwds={"groups": k.st})
+        ci = r.conf_int().loc["lrx"]
+        add("C", "counties within states: change in all drug poisoning per 100 000 a year, 2008-10 to 2017-19, 75th against 25th percentile of dispensing",
+            lab, "difference", r.params.lrx * iqr, ci[0] * iqr, ci[1] * iqr, r.pvalues.lrx, len(k), note="hidden counts at five")
+
+
+def main(out, onea, arcos, wonder, d77, dnew, dall):
+    out = pathlib.Path(out)
+    countries(out)
+    states(out, pathlib.Path(d77), pathlib.Path(dnew), pathlib.Path(dall))
+    counties(onea, arcos, wonder)
+    r = pd.DataFrame(RES)
+    r.to_csv(out / "review_checks.csv", index=False, float_format="%.6g")
+    with pd.option_context("display.width", 260, "display.max_colwidth", 95, "display.max_rows", 400):
+        print(r.drop(columns="note").round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 8:
+        sys.exit(__doc__)
+    main(*sys.argv[1:])

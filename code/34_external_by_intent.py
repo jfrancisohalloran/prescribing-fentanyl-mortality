@@ -115,6 +115,8 @@ def main(who, out):
     mk = m[(m.anyill == 1) | (m.current == 1)][["country", "anyill", "current", "rx_pre"] + [f"{g}_chg" for g in GROUPS]]
     mk = pd.concat([mk, m[m.anyill == 0][[f"{g}_chg" for g in GROUPS]].median().to_frame().T.assign(country="Median, countries without a market by 2019")])
     mk.to_csv(out / "external_market_countries.csv", index=False)
+    # every country's changes, which code/46 reads for the interaction's stress tests
+    m[["country", "anyill", "current", "lrx_pre", "lgdp", "pop_1012"] + [f"{g}_chg" for g in GROUPS]].to_csv(out / "external_countries.csv", index=False)
     with pd.option_context("display.width", 220):
         print(res.round(3).to_string(index=False))
         print(net.round(3).to_string(index=False))
