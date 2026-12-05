@@ -388,6 +388,9 @@ def review(out):
     rn = row("A", "narcotic poisoning 2019-21, ratio at the 75th", "51")
     top = row("A", "the 13 heaviest prescribers without a market", "13")
     sn, sd = row("A", "Spearman of prescribing with narcotic poisoning 2019-21", "51"), row("A", "Spearman of prescribing with all drug poisoning 2019-21", "51")
+    fn, fd = row("A", "log narcotics with Selection B's F codes 2019-21", "51", "lrx_pre"), row("A", "log drug poisoning with the UK's F codes 2019-21", "51", "lrx_pre")
+    fn0, fd0 = row("A", "log narcotics with Selection B's F codes 2010-12", "51", "lrx_pre"), row("A", "log drug poisoning with the UK's F codes 2010-12", "51", "lrx_pre")
+    fr = row("A", "narcotics with Selection B's F codes 2019-21, ratio at the 75th", "51")
     a7 = ["An outside replication and review of this paper asked for the checks that follow. Five of the nine countries with illicit supply are in "
           "eastern Europe, where prescribing was low and deaths from narcotic poisoning, suicide and assault fell or held after 2010. Without "
           f"those five, the interaction of prescribing with illicit supply is {ci(e.b, e.lo, e.hi)} for narcotic poisoning, {ci(su.b, su.lo, su.hi)} for "
@@ -405,7 +408,12 @@ def review(out):
           f"{ci(gd.b, gd.lo, gd.hi)}, a narcotic-poisoning rate {rn.b:.1f} times as high ({rn.lo:.1f} to {rn.hi:.1f}) at the 75th percentile of "
           f"prescribing as at the 25th. The levels stayed far below North America's: the 13 heaviest prescribers without a market had a median of "
           f"{top.b:.1f} per 100 000, from {top.lo:.2f} to {top.hi:.2f}, against {top.note.split('; ')[1].split()[-1]} in the USA and "
-          f"{top.note.split('; ')[0].split()[-1]} in Canada.", "", md_cap(review_table(g("A", "countries without a market"))), ""]
+          f"{top.note.split('; ')[0].split()[-1]} in Canada. The gradient holds when the deaths that some countries code to the F codes for drug "
+          "use are counted, as in the table of F codes above: with GDP held, the slope is "
+          f"{ci(fn.b, fn.lo, fn.hi)} for narcotics with Selection B's F codes and {ci(fd.b, fd.lo, fd.hi)} for all drug poisoning with the UK's F "
+          f"codes, a rate {fr.b:.1f} times as high ({fr.lo:.1f} to {fr.hi:.1f}) at the 75th percentile of prescribing as at the 25th on the first. "
+          f"In 2010–12 the same slopes were {ci(fn0.b, fn0.lo, fn0.hi)} and {ci(fd0.b, fd0.lo, fd0.hi)}.", "",
+          md_cap(review_table(g("A", "countries without a market"))), ""]
     # A8: states
     gs, gsd = row("B", "against all drug poisoning in 2008-10", "49 states"), row("B", "against all drug poisoning in 2008-10", "without DC")
     go, ch = row("B", "against 2008-10, state counts", "49 states"), row("B", "zero is a rise in proportion", "49 states")
@@ -440,15 +448,29 @@ def review(out):
           f"arrival the difference is {ci(tsyn.b, tsyn.lo, tsyn.hi)} for synthetic opioids and {ci(tod.b, tod.lo, tod.hi)} for all drug poisoning; "
           "neither interval excludes the earlier gap.", "", md_cap(review_table(g("B", "triplicate states against the rest"))), ""]
     # A10: counties
-    nw, e17, stk = row("C", "share of the window after arrival", "without dispensing-by-window"), row("C", "share of the window after arrival", "states reached by 2017"), \
-        row("C", "share of the window after arrival", "stacked")
+    five = "hidden counts at five: log dispensing by the share of the window after arrival"
+    nw, e17, stk = row("C", five, "without dispensing-by-window"), row("C", five, "states reached by 2017"), row("C", five, "stacked")
+    main5 = row("C", five, "the paper's model")
+    imp = "multiply imputed from the model"
+    mn, m17, mst = row("C", imp, "the paper's model"), row("C", imp, "states reached by 2017"), row("C", imp, "stacked")
+    imt = "multiply imputed to the state totals"
+    tn, t17, tst = row("C", imt, "the paper's model"), row("C", imt, "states reached by 2017"), row("C", imt, "stacked")
+    share = lambda x: float(x.note.split("share of the variance from imputation ")[1].split(";")[0])
     rt = lambda x: x.note.split("dispensing ")[1].split(";")[0].replace("-", "–")
     gw = g("C", "within-state dispensing gradient").set_index("term")
     uw, ww = row("C", "change in all drug poisoning", "unweighted"), row("C", "change in all drug poisoning", "weighted by population")
     a10 = ["The review asked how far the county estimate depends on its design. The model holds dispensing-by-window effects fixed, so it is "
            "identified by the different dates at which states were reached, and states already reached serve as controls. Without those effects the "
            f"ratio is {rt(nw)}; on the 31 states reached by 2017 it is {rt(e17)}; and in a stacked design, where each group of states reached within "
-           f"the panel is set only against the states reached in 2020–21, it is {rt(stk)}. The within-state gradient of overdose mortality on "
+           f"the panel is set only against the states reached in 2020–21, it is {rt(stk)}. The review also asked for WONDER's hidden counts to be "
+           "imputed rather than filled at five. Each hidden count was drawn from a Poisson with the model's fitted mean, truncated to one to nine, and "
+           "the model refitted, twenty times over after two steps to settle. In a second version, each state's hidden counts in a window were drawn "
+           "together so that they sum to the state's hidden deaths, its total in WONDER's state file less its visible counties, with hidden counties "
+           "outside the panel drawn at the state's rate. Pooled by Rubin's rules, the ratio in the paper's model is "
+           f"{rt(mn)} from the model alone and {rt(tn)} with the state totals; on the states reached by 2017, {rt(m17)} and {rt(t17)}; in the stacked "
+           f"design, {rt(mst)} and {rt(tst)}; against {rt(main5)}, {rt(e17)} and {rt(stk)} with counts at five. Imputation adds at most "
+           f"{max(share(x) for x in (mn, m17, mst, tn, t17, tst)):.0%} to the variance, and the paper's model agrees with the censored Poisson fit above, "
+           "in which a hidden count is known only to lie between one and nine. The within-state gradient of overdose mortality on "
            f"dispensing, against 2005–07, was {gw.loc['lrx_x_2008-10'].b:.2f} in 2008–10, {gw.loc['lrx_x_2011-13'].b:.2f} in 2011–13, "
            f"{gw.loc['lrx_x_2014-16'].b:.2f} in 2014–16 and {gw.loc['lrx_x_2017-19'].b:.2f} in 2017–19: it rose before fentanyl and fell back as "
            f"fentanyl spread. The change of {ww.b:.1f} deaths per 100 000 a year is weighted by population; unweighted, it is {ci(uw.b, uw.lo, uw.hi, 1)}.", "",

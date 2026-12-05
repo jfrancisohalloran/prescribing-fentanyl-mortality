@@ -5,12 +5,13 @@ written out. Only estimates are written, never a count of deaths from CDC WONDER
      eastern European supply countries; with a post-communist term and its interaction with prescribing; weighted by population; on
      the absolute change; leaving one supply country out; by randomisation of the supply labels; and by the constant added before
      logging. The smallest p-value a two-against-13 rank test can give. The prescribing gradient in 2019-21 levels among the 51
-     countries without a market, with GDP held.
+     countries without a market, with GDP held, on the paper's outcomes and on code/29's outcomes with the F codes for drug use.
   B  States. The estimate after arrival against the gradient before fentanyl, on the paper's outcomes and on all drug poisoning for
      both; the interval of the correlation of prescribing with arrival; deaths around the arrival year; dates moved three years
      earlier; mediation through the growth of heroin deaths; the triplicate gaps on one scale; drug deaths with no drug named.
   C  Counties. The main model without dispensing-by-window effects; on the states reached by 2017; the within-state gradient by
-     window; a stacked design whose only controls are states not reached within the panel; the unweighted change in deaths.
+     window; a stacked design whose only controls are states not reached within the panel; the main, 2017 and stacked models with
+     hidden counts multiply imputed, from the model alone and summing to each state's hidden deaths; the unweighted change in deaths.
 
 Writes out/review_checks.csv.
 
@@ -26,6 +27,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 from scipy.stats import mannwhitneyu, norm, spearmanr
+from scipy.stats import t as tdist
 
 HERE = pathlib.Path(__file__).resolve().parent
 EAST = ["Estonia", "Latvia", "Lithuania", "Bulgaria", "Slovakia"]  # the supply countries of eastern Europe
@@ -54,6 +56,28 @@ def ols(part, check, sample, formula, data, term, cov="HC3", note="", **kw):
 
 
 # ------------------------------------------------------------------------------------------------------------------ A countries
+def fcode_rates(out):
+    """Window rates from code/29's WHO file, by code/06's rule (mean of the annual rates, two years at least), for narcotics with
+    Selection B's F codes and all drug poisoning with the UK's F codes; the paper's narcotic rates come from the same file as a check."""
+    t6 = load("t6", "06_tests.py")
+    w = pd.read_csv(out / "who_drug_deaths_fcodes.csv")
+    w["key"] = w.country_name.map(t6.key).replace(t6.WHO_ALIAS)
+    w["Year"] = pd.to_numeric(w.Year, errors="coerce")
+
+    def win(col, a, b):
+        k = w[w.Year.between(a, b)].groupby("key")[col].agg(["mean", "count"])
+        return k["mean"].where(k["count"] >= 2)
+
+    r = pd.DataFrame({f"{s}_{y}": win(c, a, b) for s, c in (("narcchk", "narcotics_per_100k"), ("narcf", "narcotics_f_per_100k"),
+                                                             ("drugf", "drug_f_per_100k"))
+                      for y, a, b in (("1012", 2010, 2012), ("1921", 2019, 2021))})
+    m = pd.read_csv(out / "tests_countries.csv").set_index("key")
+    for y in ("1012", "1921"):
+        gap = (r[f"narcchk_{y}"].reindex(m.index) - m[f"narc_{y}"]).abs().max()
+        assert gap < 1e-9, (y, gap)
+    return r.drop(columns=["narcchk_1012", "narcchk_1921"])
+
+
 def countries(out):
     m = pd.read_csv(out / "tests_countries.csv")
     x = pd.read_csv(out / "external_countries.csv")[["country", "selfharm_chg", "assault_chg"]]
@@ -104,9 +128,14 @@ def countries(out):
         add("A", "constant added to each rate before logging: the interaction, and the change contrast among the 15 heaviest", f"constant {k}",
             T, r.params[T], *r.conf_int().loc[T], p=mannwhitneyu(hh[hh.anyill == 1].c, hh[hh.anyill == 0].c, method="exact").pvalue, n=60,
             note="p is the exact Mann-Whitney p of the change contrast, four against 11")
-    # the gradient without a market
+    # the gradient without a market, on the paper's outcomes and on code/29's two outcomes with the F codes for drug use
+    m = m.join(fcode_rates(out), on="key", validate="1:1")
     nm = m[m.anyill == 0].copy()
-    for col, lab in (("narc_1921", "narcotic poisoning 2019-21"), ("narc_1012", "narcotic poisoning 2010-12"), ("drug_1921", "all drug poisoning 2019-21")):
+    for col, lab in (("narc_1921", "narcotic poisoning 2019-21"), ("narc_1012", "narcotic poisoning 2010-12"), ("drug_1921", "all drug poisoning 2019-21"),
+                     ("narcf_1921", "narcotics with Selection B's F codes 2019-21"), ("narcf_1012", "narcotics with Selection B's F codes 2010-12"),
+                     ("drugf_1921", "drug poisoning with the UK's F codes 2019-21"), ("drugf_1012", "drug poisoning with the UK's F codes 2010-12")):
+        if nm[col].isna().any():
+            raise SystemExit(f"{col}: {nm[col].isna().sum()} countries without a rate")
         rho, p = spearmanr(nm.rx_pre, nm[col])
         add("A", f"countries without a market: Spearman of prescribing with {lab}", "51 countries", "rho", rho, p=p, n=len(nm))
         nm["ly"] = np.log(nm[col] + 0.05)
@@ -283,7 +312,143 @@ def county_fit(c33, p, X, names, label, sample, iqr, group=None, keep_prefix=("l
     return dict(zip(names, b))
 
 
-def counties(onea, arcos, wonder):
+def imputation_designs(c33, p):
+    """(label, frame, X, names, group, cluster) for the paper's model, the states reached by 2017 and the stacked design; each frame's
+    column `row` points into p, so a completed set of counts can be laid on any of them."""
+    out = []
+    X, n = c33.design(p, "lrx", [("lrx_x_after", p.lrx * p.after)])
+    out.append(("the paper's model", p, X, n, p.fips.to_numpy(), p.cl.to_numpy()))
+    e = p[p.A <= 2017]
+    X, n = c33.design(e, "lrx", [("lrx_x_after", e.lrx * e.after)])
+    out.append(("states reached by 2017", e, X, n, e.fips.to_numpy(), e.cl.to_numpy()))
+    never = p[p.c == 6]
+    d = pd.concat([pd.concat([p[p.c == c], never]).assign(stk=k) for k, c in enumerate((4, 5), start=1)], ignore_index=True)
+    cl = d.cl.to_numpy()
+    d["st"] = d.st + 100 * d.stk
+    for k in (1, 2):
+        d[f"lrx_s{k}"] = d.lrx * (d.stk == k)
+    X, n = c33.design(d, "lrx_s1", [("lrx_x_after", d.lrx * d.after)], fe_extra=("lrx_s2",))
+    out.append(("stacked: both cohorts, each against states reached in 2020-21 only", d, X, n, (d.fips.astype(int) + 100000 * d.stk).to_numpy(), cl))
+    return out
+
+
+def ppml_after(c33, X, names, y, off, group, cluster):
+    """The paper's estimator on one completed set of counts: the after term, its variance, and every fitted mean."""
+    keep, _ = c33.independent_columns(X, group, names, {"lrx_x_after"})
+    X, names = X[:, keep], [names[j] for j in keep]
+    b, V, it, conv, G = c33.fit_ppml(y, off, X, group, cluster)
+    assert conv
+    j = names.index("lrx_x_after")
+    eta = off + X @ b
+    s = pd.Series(np.exp(eta)).groupby(group).transform("sum").to_numpy()
+    t = pd.Series(y).groupby(group).transform("sum").to_numpy()
+    return b[j], V[j, j], np.exp(eta) * t / s
+
+
+K19 = np.arange(1, 10)
+
+
+def trunc_pmf(mu):
+    """Rows: a Poisson with mean mu, truncated to 1-9."""
+    lw = K19[None, :] * np.log(mu)[:, None] - np.cumsum(np.log(K19))[None, :]
+    w = np.exp(lw - lw.max(axis=1, keepdims=True))
+    return w / w.sum(axis=1, keepdims=True)
+
+
+def draw_fixed_sum(P, total, rng):
+    """One draw of counts in 1-9, row j from P[j], conditioned on their sum being `total`: backward sums of the shifted counts, then
+    forward sampling. Exact."""
+    n = len(P)
+    S = int(total) - n
+    B = np.zeros((n + 1, S + 1))
+    B[n, 0] = 1.0
+    for j in range(n - 1, -1, -1):
+        acc = np.zeros(S + 1)
+        for kk in range(9):
+            if kk <= S:
+                acc[kk:] += P[j, kk] * B[j + 1, :S + 1 - kk]
+        B[j] = acc / acc.max()
+    out, r = np.empty(n, dtype=int), S
+    for j in range(n):
+        kk = np.arange(min(8, r) + 1)
+        w = P[j, kk] * B[j + 1, r - kk]
+        x = rng.choice(kk, p=w / w.sum())
+        out[j], r = x + 1, r - x
+    return out
+
+
+def state_hidden(c33, wonder, dall):
+    """For each window: every county in WONDER's file, with its state, hidden flag and population, and each state's hidden deaths,
+    its total from the state-year file (same causes, D1-D4) less its visible counties."""
+    st = read_export(pathlib.Path(dall) / "wonder_overdose_all_state_year_1999_2020.tsv").set_index(["st", "year"])
+    out = {}
+    for w, y0 in c33.WINDOWS.items():
+        d = c33.read_wonder(pathlib.Path(wonder) / f"{c33.WFILE[w]}_county.tsv", 0)[["fips", "deaths", "population", "hidden"]].copy()
+        d["st"] = d.fips.str[:2].astype(int)
+        tot = st.loc[(slice(None), slice(y0, y0 + 2)), "d"].groupby("st").sum()
+        g = d.groupby("st").agg(vis=("deaths", "sum"), nh=("hidden", "sum"), pop=("population", "sum"))
+        g["H"] = tot.reindex(g.index) - g.vis
+        g["rate"] = tot.reindex(g.index) / g["pop"]
+        ok = (g.nh == 0) | ((g.H >= g.nh) & (g.H <= 9 * g.nh))
+        assert ok.all(), (w, int((~ok).sum()))
+        out[w] = (d, g)
+    return out
+
+
+def impute(c33, p, iqr, totals=None, m=20, burn=2, seed=20261204):
+    """Multiple imputation of WONDER's hidden county counts. Data augmentation: from the counts filled at five, each step fits the
+    paper's model, draws every hidden count from a Poisson with its fitted mean truncated to 1-9, and refits; after `burn` steps each
+    step's completed counts are one imputation. With `totals`, each state's hidden counts in a window are drawn jointly so that they sum
+    to the state's hidden deaths; hidden counties outside the panel enter the draw at the state's rate. Each design is fitted on each
+    imputation and the estimates are pooled by Rubin's rules."""
+    p = p.reset_index(drop=True).copy()
+    p["row"] = np.arange(len(p))
+    hid = p.hidden.to_numpy(bool)
+    off = np.log(p.population.to_numpy(float))
+    X0, n0 = c33.design(p, "lrx", [("lrx_x_after", p.lrx * p.after)])
+    rng = np.random.default_rng(seed)
+    y = p.deaths.to_numpy(float).copy()
+    ds = imputation_designs(c33, p)
+    est = {lab: [] for lab, *_ in ds}
+    for step in range(burn + m):
+        mu = ppml_after(c33, X0, n0, y, off, p.fips.to_numpy(), p.cl.to_numpy())[2]
+        y = y.copy()
+        if totals is None:
+            cdf = np.cumsum(trunc_pmf(mu[hid]), axis=1)
+            y[hid] = 1 + (rng.random(hid.sum())[:, None] > cdf).sum(axis=1)
+        else:
+            for w, (d, g) in totals.items():
+                pw = p[p.window == w]
+                prow = dict(zip(pw.fips, pw.row))
+                h = d[d.hidden].copy()
+                h["row"] = h.fips.map(prow)
+                h["mu"] = np.where(h.row.notna(), mu[h.row.fillna(0).astype(int)], h.population * h.st.map(g.rate))
+                for s_, k in h.groupby("st"):
+                    x = draw_fixed_sum(trunc_pmf(k.mu.to_numpy(float)), g.loc[s_, "H"], rng)
+                    inp = k.row.notna().to_numpy()
+                    y[k.row[inp].astype(int).to_numpy()] = x[inp]
+        if step < burn:
+            continue
+        for lab, d, X, n, g, cl in ds:
+            b, v, _ = ppml_after(c33, X, n, y[d.row.to_numpy()], np.log(d.population.to_numpy(float)), g, cl)
+            est[lab].append((b, v))
+    how = "from the model, truncated Poisson on 1-9" if totals is None else "to the state totals, truncated Poisson on 1-9 summing to each state's hidden deaths"
+    chk = (f"county overdose deaths by window, Poisson, hidden counts multiply imputed {how}, "
+           f"{m} imputations pooled by Rubin's rules: log dispensing by the share of the window after arrival")
+    for lab, d, *_ in ds:
+        b, v = np.array(est[lab]).T
+        qb, u, bb = b.mean(), v.mean(), b.var(ddof=1)
+        tv = u + (1 + 1 / m) * bb
+        r = (1 + 1 / m) * bb / u
+        df = (m - 1) * (1 + 1 / r) ** 2
+        h = tdist.ppf(0.975, df) * np.sqrt(tv)
+        add("C", chk, lab, "lrx_x_after", qb, qb - h, qb + h, 2 * tdist.sf(abs(qb) / np.sqrt(tv), df), d.fips.nunique(),
+            note=f"ratio at the 75th against the 25th percentile of dispensing {np.exp(qb * iqr):.3f} ({np.exp((qb - h) * iqr):.3f} to "
+                 f"{np.exp((qb + h) * iqr):.3f}); share of the variance from imputation {(1 + 1 / m) * bb / tv:.3f}; "
+                 f"estimates across imputations {b.min():.4f} to {b.max():.4f}; hidden county-windows {hid.mean():.3f}")
+
+
+def counties(onea, arcos, wonder, dall):
     c33 = load("c33", "33_county_arrival.py")
     cb = c33.counties(onea, arcos)
     cb = cb[cb.rx_missing == 0].copy()
@@ -321,6 +486,8 @@ def counties(onea, arcos, wonder):
     Xs, ns = c33.design(d, "lrx_s1", [("lrx_x_after", d.lrx * d.after)], fe_extra=("lrx_s2",))
     county_fit(c33, d, Xs, ns, chk, "stacked: both cohorts, each against states reached in 2020-21 only, with its own effects", iqr,
                group=(d.fips.astype(int) + 100000 * d.stk).to_numpy())
+    impute(c33, p, iqr)
+    impute(c33, p, iqr, totals=state_hidden(c33, wonder, dall))
     # the additive gap, unweighted
     w = {}
     for win in ("2008-10", "2017-19"):
@@ -342,7 +509,7 @@ def main(out, onea, arcos, wonder, d77, dnew, dall):
     out = pathlib.Path(out)
     countries(out)
     states(out, pathlib.Path(d77), pathlib.Path(dnew), pathlib.Path(dall))
-    counties(onea, arcos, wonder)
+    counties(onea, arcos, wonder, dall)
     r = pd.DataFrame(RES)
     r.to_csv(out / "review_checks.csv", index=False, float_format="%.6g")
     with pd.option_context("display.width", 260, "display.max_colwidth", 95, "display.max_rows", 400):
