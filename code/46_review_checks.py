@@ -291,6 +291,45 @@ def states(out, d77, dnew, dall):
         "lrate13 ~ lrx + za + named", s, "lrx")
     ols("B", "synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival and the share naming a drug held", "49 states",
         "lrate13 ~ lrx + za + named", s, "named")
+    # exposure to OxyContin's reformulation of 2010: oxycodone shipped per person in 2008-09, Evans, Lieber and Power's measure
+    c07 = load("c07", "07_us_states.py")
+    a = pd.read_csv(out / "arcos_retail_state_year_drug.csv")
+    a = a[a.year.between(2008, 2009) & a.drug.str.match(r"^OXYCODONE")]
+    a["st"] = a.state.map(c07.FIPS)
+    oxy = a.dropna(subset=["st"]).groupby(["st", "year"]).grams_per_100k.sum().groupby("st").mean()
+    s["loxy"] = np.log(s.st.map(oxy))
+    assert s.loxy.notna().all(), s.state[s.loxy.isna()].tolist()
+    lab = "exposure to OxyContin's reformulation, log oxycodone grams shipped per person in 2008-09"
+    for col, nm in (("lrx", "dispensing"), ("arrival", "arrival date")):
+        rho, p = spearmanr(s.loxy, s[col])
+        add("B", f"{lab}: Spearman with {nm}", "49 states", "rho", rho, p=p, n=len(s))
+    # the drug mix and arrival: oxycodone and hydrocodone apart, and together
+    a2 = pd.read_csv(out / "arcos_retail_state_year_drug.csv")
+    a2 = a2[a2.year.between(2008, 2009)].assign(st=lambda x: x.state.map(c07.FIPS)).dropna(subset=["st"])
+    for pat, nm in ((r"^HYDROCODONE", "hydrocodone"), (r"^OXYCODONE|^HYDROCODONE", "oxycodone and hydrocodone together")):
+        v = s.st.map(a2[a2.drug.str.match(pat)].groupby(["st", "year"]).grams_per_100k.sum().groupby("st").mean())
+        rho, p = spearmanr(v, s.arrival)
+        add("B", f"log {nm} grams shipped per person in 2008-09: Spearman with arrival date", "49 states", "rho", rho, p=p, n=len(s))
+        if nm == "hydrocodone":
+            s["lhyd"] = np.log(v)
+    ols("B", f"arrival date on {lab}, white-powder market held", "49 states", "arrival ~ loxy + white", s, "loxy", note="years per log unit")
+    ols("B", f"arrival date on {lab}, white-powder market held", "49 states", "arrival ~ loxy + white", s, "white", note="years")
+    hl = "log hydrocodone grams shipped per person in 2008-09"
+    ols("B", f"arrival date on {hl}, white-powder market held", "49 states", "arrival ~ lhyd + white", s, "lhyd", note="years per log unit")
+    for w, smp in ((1, "27 white-powder states"), (0, "22 other states")):
+        q = s[s.white == w]
+        assert len(q) == int(smp.split()[0]), (smp, len(q))
+        for col, nm in (("loxy", "log oxycodone"), ("lhyd", "log hydrocodone")):
+            rho, p = spearmanr(q[col], q.arrival)
+            add("B", f"{nm} grams shipped per person in 2008-09: Spearman with arrival date within each form of heroin market", smp, "rho", rho, p=p,
+                n=len(q))
+    for sm, smp in ((s, "49 states"), (s[s.state != "DC"], "without DC")):
+        for t in ("lrx", "loxy"):
+            ols("B", f"synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival and {lab} held", smp, "lrate13 ~ lrx + za + loxy", sm, t)
+    ols("B", f"synthetic-opioid rate in years 1-3 after arrival on {lab} in place of dispensing, arrival held", "49 states", "lrate13 ~ loxy + za", s, "loxy")
+    for t in ("lrx", "loxy"):
+        ols("B", f"all drug poisoning, log rate in years 1-3 after arrival, on log dispensing with arrival and {lab} held", "49 states",
+            "lod13 ~ lrx + za + loxy", s, t)
 
 
 # ------------------------------------------------------------------------------------------------------------------ C counties

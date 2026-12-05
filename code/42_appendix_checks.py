@@ -338,7 +338,7 @@ def stride(out):
 
 REVIEW_TERMS = {"lrx_pre:anyill": "Log prescribing × illicit supply", "lrx_pre": "Log prescribing", "lgdp": "Log GDP per capita",
                 "lrx": "Log dispensing", "za": "Arrival date", "white": "White-powder heroin market", "triplicate": "Triplicate state",
-                "named": "Share of drug deaths naming a drug", "rho": "Spearman correlation", "ratio": "Ratio", "rate": "Rate",
+                "named": "Share of drug deaths naming a drug", "loxy": "Log oxycodone shipped per person, 2008–09", "lhyd": "Log hydrocodone shipped per person, 2008–09", "rho": "Spearman correlation", "ratio": "Ratio", "rate": "Rate",
                 "difference": "Deaths per 100 000 a year", "slope after less slope before": "Slope after arrival less slope before fentanyl",
                 "range of estimates": "Range of estimates", "prescribing to mediator": "Log dispensing to the heroin measure",
                 "mediator to rate": "Heroin measure to the rate after arrival", "indirect": "Through the heroin measure",
@@ -421,7 +421,20 @@ def review(out):
     sp = row("B", "with a Fisher interval", "49")
     y1, y2 = row("B", "around the arrival year", "year before arrival against two"), row("B", "around the arrival year", "arrival year against the year before")
     pz, pw_, tz = row("B", "dates moved three years earlier", "49", "za"), row("B", "dates moved three years earlier", "49", "white"), row("B", "the paper's dates", "49", "za")
-    nm_, na_, nl = row("B", "median and range across states", "49"), row("B", "Spearman with arrival date", "49"), row("B", "the share naming a drug held", "49", "lrx")
+    nm_, na_, nl = row("B", "median and range across states", "49"), row("B", "name a drug, 2014-20: Spearman with arrival date", "49"), row("B", "the share naming a drug held", "49", "lrx")
+    rf = "exposure to OxyContin's reformulation"
+    ox_rx, ox_a = row("B", f"{rf}, log oxycodone grams shipped per person in 2008-09: Spearman with dispensing", "49"), \
+        row("B", f"{rf}, log oxycodone grams shipped per person in 2008-09: Spearman with arrival date", "49")
+    held = "synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival and " + rf
+    ox_l, ox_ld, ox_o = row("B", held, "49 states", "lrx"), row("B", held, "without DC", "lrx"), row("B", held, "49 states", "loxy")
+    ox_od = row("B", "all drug poisoning, log rate in years 1-3 after arrival, on log dispensing with arrival and " + rf, "49", "loxy")
+    hy_a = row("B", "log hydrocodone grams shipped per person in 2008-09: Spearman with arrival date", "49")
+    to_a = row("B", "log oxycodone and hydrocodone together", "49")
+    ox_w, wh_w = row("B", "arrival date on " + rf, "49", "loxy"), row("B", "arrival date on " + rf, "49", "white")
+    hy_w = row("B", "arrival date on log hydrocodone", "49", "lhyd")
+    wi = "grams shipped per person in 2008-09: Spearman with arrival date within each form of heroin market"
+    ox_in, hy_in = row("B", "log oxycodone " + wi, "27 white"), row("B", "log hydrocodone " + wi, "27 white")
+    ox_out, hy_out = row("B", "log oxycodone " + wi, "22 other"), row("B", "log hydrocodone " + wi, "22 other")
     a8 = ["The same review asked what the state estimate rules out. If fentanyl multiplied the deaths of a population that prescribing had "
           "enlarged, the slope of mortality on dispensing after arrival would equal the slope before fentanyl, and mortality at the 75th "
           f"percentile of dispensing would be {pr.b:.2f} times that at the 25th; if supply alone set the rise, the slope would fall towards zero. "
@@ -439,6 +452,18 @@ def review(out):
           f"{ci(pw_.b, pw_.lo, pw_.hi)}: white-powder states had more synthetic-opioid deaths before their dated arrival too. The share of drug deaths "
           f"that name a drug, a median {nm_.b:.0%} in 2014–20 and from {nm_.lo:.0%} to {nm_.hi:.0%}, was higher in states reached earlier "
           f"(Spearman {na_.b:.2f}); with it held, the main estimate is {ci(nl.b, nl.lo, nl.hi)}.".replace("-0.", "–0."), "",
+          "The review asked for exposure to OxyContin's reformulation of 2010 as a rival. Measured as Evans, Lieber and Power measured it, by "
+          f"oxycodone shipped per person in 2008–09, it correlates {ox_rx.b:.2f} with dispensing. With it held, the main estimate is "
+          f"{ci(ox_l.b, ox_l.lo, ox_l.hi)}, and {ci(ox_ld.b, ox_ld.lo, ox_ld.hi)} without the District of Columbia; the oxycodone term is "
+          f"{ci(ox_o.b, ox_o.lo, ox_o.hi)}, and on all drug poisoning after arrival {ci(ox_od.b, ox_od.lo, ox_od.hi)}. The amount prescribed did not "
+          f"predict arrival, but its mix did: states that shipped more oxycodone were reached earlier, Spearman {ox_a.b:.2f}, and states that shipped "
+          f"more hydrocodone later, {hy_a.b:.2f}, while the two together give {to_a.b:.2f}. Oxycodone was heaviest in the East, where heroin was sold "
+          f"as white powder; with the market's form held, each log unit of oxycodone brings arrival {abs(ox_w.b):.1f} years earlier, with an "
+          f"interval from {abs(ox_w.lo):.1f} years earlier to {ox_w.hi:.2f} later and p={ox_w.p:.3f}, against {abs(wh_w.b):.1f} years earlier for a "
+          f"white-powder market, and each log unit of hydrocodone brings it {hy_w.b:.1f} years later, {hy_w.lo:.1f} to {hy_w.hi:.1f}, p={hy_w.p:.3f}. "
+          f"The link was clearest within the white-powder markets, where the Spearman correlations are {ox_in.b:.2f} for oxycodone, p={ox_in.p:.3f}, "
+          f"and {hy_in.b:.2f} for hydrocodone, p={hy_in.p:.3f}; in the other 22 states they are {ox_out.b:.2f} and {hy_out.b:.2f}, with p of "
+          f"{ox_out.p:.2f} and {hy_out.p:.2f}.".replace("-0.", "–0."), "",
           md_cap(review_table(r[(r.part == "B") & ~r.check.str.contains("mediation|triplicate")])), ""]
     # A9: the triplicate gaps on one scale
     t08, tsyn, tod = row("B", "triplicate states against the rest", "2008-10"), row("B", "triplicate states against the rest", "synthetic-opioid rate"), \
