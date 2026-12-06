@@ -338,7 +338,7 @@ def stride(out):
 
 REVIEW_TERMS = {"lrx_pre:anyill": "Log prescribing × illicit supply", "lrx_pre": "Log prescribing", "lgdp": "Log GDP per capita",
                 "lrx": "Log dispensing", "za": "Arrival date", "white": "White-powder heroin market", "triplicate": "Triplicate state",
-                "named": "Share of drug deaths naming a drug", "loxy": "Log oxycodone shipped per person, 2008–09", "lhyd": "Log hydrocodone shipped per person, 2008–09", "rho": "Spearman correlation", "ratio": "Ratio", "rate": "Rate",
+                "named": "Share of drug deaths naming a drug", "loxy": "Log oxycodone shipped per person, 2008–09", "lhyd": "Log hydrocodone shipped per person, 2008–09", "lalp": "Log OxyContin misuse rate, 2004–09", "rho": "Spearman correlation", "ratio": "Ratio", "rate": "Rate",
                 "difference": "Deaths per 100 000 a year", "slope after less slope before": "Slope after arrival less slope before fentanyl",
                 "range of estimates": "Range of estimates", "prescribing to mediator": "Log dispensing to the heroin measure",
                 "mediator to rate": "Heroin measure to the rate after arrival", "indirect": "Through the heroin measure",
@@ -451,6 +451,13 @@ def review(out):
     wi = "grams shipped per person in 2008-09: Spearman with arrival date within each form of heroin market"
     ox_in, hy_in = row("B", "log oxycodone " + wi, "27 white"), row("B", "log hydrocodone " + wi, "27 white")
     ox_out, hy_out = row("B", "log oxycodone " + wi, "22 other"), row("B", "log hydrocodone " + wi, "22 other")
+    al = "Alpert, Powell and Pacula's exposure to the reformulation"
+    al_rx, al_a, al_ox = (row("B", f"{al}, log OxyContin misuse rate 2004-09 (NSDUH): Spearman with {x}", "49") for x in
+                          ("dispensing", "arrival date", "oxycodone shipped"))
+    al_w = row("B", "arrival date on " + al, "49", "lalp")
+    alh = "synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival and " + al
+    al_l, al_ld, al_o = row("B", alh, "49 states", "lrx"), row("B", alh, "without DC", "lrx"), row("B", alh, "49 states", "lalp")
+    al_od = row("B", "all drug poisoning, log rate in years 1-3 after arrival, on log dispensing with arrival and " + al, "49", "lalp")
     a8 = ["The same review asked what the state estimate rules out. If fentanyl multiplied the deaths of a population that prescribing had "
           "enlarged, the slope of mortality on dispensing after arrival would equal the slope before fentanyl, and mortality at the 75th "
           f"percentile of dispensing would be {pr.b:.2f} times that at the 25th; if supply alone set the rise, the slope would fall towards zero. "
@@ -480,6 +487,13 @@ def review(out):
           f"The link was clearest within the white-powder markets, where the Spearman correlations are {ox_in.b:.2f} for oxycodone, p={ox_in.p:.3f}, "
           f"and {hy_in.b:.2f} for hydrocodone, p={hy_in.p:.3f}; in the other 22 states they are {ox_out.b:.2f} and {hy_out.b:.2f}, with p of "
           f"{ox_out.p:.2f} and {hy_out.p:.2f}.".replace("-0.", "–0."), "",
+          "Alpert, Powell and Pacula measured exposure to the reformulation by each state's rate of OxyContin misuse in 2004–09, from the "
+          "National Survey on Drug Use and Health, as their replication files give it (openICPSR project 114713). That rate correlates "
+          f"{al_rx.b:.2f} with dispensing and {al_ox.b:.2f} with oxycodone shipped. With it held, the main estimate is {ci(al_l.b, al_l.lo, al_l.hi)}, "
+          f"and {ci(al_ld.b, al_ld.lo, al_ld.hi)} without the District of Columbia; the misuse term is {ci(al_o.b, al_o.lo, al_o.hi)}, and on all "
+          f"drug poisoning after arrival {ci(al_od.b, al_od.lo, al_od.hi)}. States with more misuse were reached somewhat earlier, Spearman "
+          f"{al_a.b:.2f} and p={al_a.p:.3f}; with the market's form held, each log unit of misuse brings arrival {abs(al_w.b):.1f} years earlier, "
+          f"with an interval from {abs(al_w.lo):.1f} years earlier to {al_w.hi:.1f} later and p={al_w.p:.2f}.".replace("-0.", "–0."), "",
           md_cap(review_table(r[(r.part == "B") & ~r.check.str.contains("mediation|triplicate")])), ""]
     # A9: the triplicate gaps on one scale
     t08, tsyn, tod = row("B", "triplicate states against the rest", "2008-10"), row("B", "triplicate states against the rest", "synthetic-opioid rate"), \

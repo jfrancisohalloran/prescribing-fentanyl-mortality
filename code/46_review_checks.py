@@ -18,6 +18,7 @@ Writes out/review_checks.csv.
 
   python3 code/46_review_checks.py <out> <1a_out> <arcos county file> <wonder_pooled date folder> <wonder_state_year_t404 date folder>
       <wonder_state_year_t401_t402 date folder> <wonder_state_year_unspecified date folder> <iqvia_published_mme date folder>
+      [Alpert, Powell and Pacula's replication files, openICPSR 114713, unzipped; or out/review_checks_alpert.csv as computed from them]
 """
 import importlib.util
 import pathlib
@@ -230,7 +231,7 @@ def stacked_gap(s, y_before, y_after, label, sample):
         note=f"slope before {r.params['lrx']:.2f}; slope after, arrival held, {r.params['lrx'] + r.params['post:lrx']:.2f}")
 
 
-def states(out, d77, dnew, dall):
+def states(out, d77, dnew, dall, alpert=None):
     c39, c41 = load("c39", "39_further_checks.py"), load("c41", "41_heroin_rx_deaths.py")
     syn = c39.state_rates(d77)
     s = pd.read_csv(out / "alpert_rerun_frame.csv")
@@ -363,6 +364,40 @@ def states(out, d77, dnew, dall):
     for t in ("lrx", "loxy"):
         ols("B", f"all drug poisoning, log rate in years 1-3 after arrival, on log dispensing with arrival and {lab} held", "49 states",
             "lod13 ~ lrx + za + loxy", s, t)
+    if alpert is not None:
+        alpert_rival(s, pathlib.Path(alpert), out)
+
+
+AL = "Alpert, Powell and Pacula's exposure to the reformulation, log OxyContin misuse rate 2004-09 (NSDUH)"
+
+
+def alpert_rival(s, src, out):
+    """Alpert, Powell and Pacula's measure of exposure to the reformulation: each state's OxyContin misuse rate in 2004-09 from the NSDUH,
+    in their replication files (openICPSR 114713, a free sign-in). Given those files, the rows are computed and also written to
+    out/review_checks_alpert.csv; given that CSV instead, as the replication package ships it, its rows are used as they are."""
+    n0 = len(RES)
+    if src.suffix == ".csv":
+        RES.extend(pd.read_csv(src).to_dict("records"))
+        return
+    d = pd.read_stata(next(src.rglob("oxycontindata_final.dta")), convert_categoricals=False)
+    m = d.dropna(subset=["initial_oxy"]).groupby("stfips").initial_oxy.agg(["min", "max"])
+    assert len(m) == 51 and (m["min"] == m["max"]).all(), "the 2004-09 rate should be one value per state"
+    m.index = m.index.astype(int)
+    s = s.copy()
+    s["lalp"] = np.log(s.st.astype(int).map(m["min"]))
+    assert s.lalp.notna().all(), s.state[s.lalp.isna()].tolist()
+    for col, nm in (("lrx", "dispensing"), ("arrival", "arrival date"), ("loxy", "oxycodone shipped per person in 2008-09")):
+        rho, p = spearmanr(s.lalp, s[col])
+        add("B", f"{AL}: Spearman with {nm}", "49 states", "rho", rho, p=p, n=len(s))
+    ols("B", f"arrival date on {AL}, white-powder market held", "49 states", "arrival ~ lalp + white", s, "lalp", note="years per log unit")
+    for sm, smp in ((s, "49 states"), (s[s.state != "DC"], "without DC")):
+        for t in ("lrx", "lalp"):
+            ols("B", f"synthetic-opioid rate in years 1-3 after arrival on log dispensing, arrival and {AL} held", smp, "lrate13 ~ lrx + za + lalp", sm, t)
+    ols("B", f"synthetic-opioid rate in years 1-3 after arrival on {AL} in place of dispensing, arrival held", "49 states", "lrate13 ~ lalp + za", s, "lalp")
+    for t in ("lrx", "lalp"):
+        ols("B", f"all drug poisoning, log rate in years 1-3 after arrival, on log dispensing with arrival and {AL} held", "49 states",
+            "lod13 ~ lrx + za + lalp", s, t)
+    pd.DataFrame(RES[n0:]).to_csv(out / "review_checks_alpert.csv", index=False, float_format="%.6g")
 
 
 # ------------------------------------------------------------------------------------------------------------------ C counties
@@ -577,11 +612,11 @@ def counties(onea, arcos, wonder, dall):
             lab, "difference", r.params.lrx * iqr, ci[0] * iqr, ci[1] * iqr, r.pvalues.lrx, len(k), note="hidden counts at five")
 
 
-def main(out, onea, arcos, wonder, d77, dnew, dall, iqvia):
+def main(out, onea, arcos, wonder, d77, dnew, dall, iqvia, alpert=None):
     out = pathlib.Path(out)
     countries(out)
     all_opioids(out, iqvia)
-    states(out, pathlib.Path(d77), pathlib.Path(dnew), pathlib.Path(dall))
+    states(out, pathlib.Path(d77), pathlib.Path(dnew), pathlib.Path(dall), alpert)
     counties(onea, arcos, wonder, dall)
     r = pd.DataFrame(RES)
     r.to_csv(out / "review_checks.csv", index=False, float_format="%.6g")
@@ -590,6 +625,6 @@ def main(out, onea, arcos, wonder, d77, dnew, dall, iqvia):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 9:
+    if len(sys.argv) not in (9, 10):
         sys.exit(__doc__)
     main(*sys.argv[1:])
