@@ -414,6 +414,22 @@ def review(out):
           f"codes, a rate {fr.b:.1f} times as high ({fr.lo:.1f} to {fr.hi:.1f}) at the 75th percentile of prescribing as at the 25th on the first. "
           f"In 2010–12 the same slopes were {ci(fn0.b, fn0.lo, fn0.hi)} and {ci(fd0.b, fd0.lo, fd0.hi)}.", "",
           md_cap(review_table(g("A", "countries without a market"))), ""]
+    iq = "IQVIA sales of all opioid analgesics"
+    ov, isp = row("A", f"ranking on {iq}", "44", "count"), row("A", f"ranking on {iq}", "44", "rho")
+    imk = row("A", f"15 heaviest on {iq}", "15", "count")
+    ilv = row("A", "in 2019-21, USA and Canada against the rest", "15")
+    ich = row("A", "MME per 1000 a day in 2015 (Ju and colleagues): median change", "15")
+    came = ov.note.split("; out: ")[0].replace("in: ", "").replace(", ", " and ")
+    lux = ov.note.split("Luxembourg ranked ")[1]
+    mk = imk.note.replace("United States of America", "the USA").replace("United Kingdom", "the United Kingdom").split(", ")
+    a7 += ["INCB's figures leave out tramadol, which is not under international control. The paper's ranking in defined doses counts tilidine, "
+           "but the ranking in morphine equivalents leaves it out, since it has no CDC morphine factor. Ju and colleagues (reference 27) give each country's "
+           "sales of every opioid analgesic, tramadol and tilidine included, in morphine equivalents for 2015, from IQVIA's pharmaceutical "
+           f"sales data. Of the {ov.n:.0f} countries both sources cover, the 15 heaviest on that measure include {ov.b:.0f} of the paper's 15: "
+           f"Iceland is not covered and Luxembourg ranks {lux}th, and {came} take their places. The two rankings correlate {isp.b:.2f}. Among "
+           f"those 15, the same {['no', 'one', 'two', 'three', 'four', 'five', 'six'][int(imk.b)]} countries had a market by 2019, {', '.join(mk[:-1])} and {mk[-1]}, and the contrasts give the paper's "
+           f"p values: p={ilv.p:.3f} for the level in the USA and Canada against the other 13, and p={ich.p:.2f} for the change with a market "
+           "against without. With the same sales data, Jayawardana and colleagues (EClinicalMedicine 2021; 42: 101198) put Germany first in 2009, ahead of the USA and Canada.", ""]
     # A8: states
     gs, gsd = row("B", "against all drug poisoning in 2008-10", "49 states"), row("B", "against all drug poisoning in 2008-10", "without DC")
     go, ch = row("B", "against 2008-10, state counts", "49 states"), row("B", "zero is a rise in proportion", "49 states")

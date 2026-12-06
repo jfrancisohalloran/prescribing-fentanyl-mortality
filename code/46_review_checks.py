@@ -5,7 +5,8 @@ written out. Only estimates are written, never a count of deaths from CDC WONDER
      eastern European supply countries; with a post-communist term and its interaction with prescribing; weighted by population; on
      the absolute change; leaving one supply country out; by randomisation of the supply labels; and by the constant added before
      logging. The smallest p-value a two-against-13 rank test can give. The prescribing gradient in 2019-21 levels among the 51
-     countries without a market, with GDP held, on the paper's outcomes and on code/29's outcomes with the F codes for drug use.
+     countries without a market, with GDP held, on the paper's outcomes and on code/29's outcomes with the F codes for drug use. The
+     ranking on IQVIA's sales of every opioid analgesic, tramadol and tilidine included, from Ju and colleagues 2022.
   B  States. The estimate after arrival against the gradient before fentanyl, on the paper's outcomes and on all drug poisoning for
      both; the interval of the correlation of prescribing with arrival; deaths around the arrival year; dates moved three years
      earlier; mediation through the growth of heroin deaths; the triplicate gaps on one scale; drug deaths with no drug named.
@@ -16,7 +17,7 @@ written out. Only estimates are written, never a count of deaths from CDC WONDER
 Writes out/review_checks.csv.
 
   python3 code/46_review_checks.py <out> <1a_out> <arcos county file> <wonder_pooled date folder> <wonder_state_year_t404 date folder>
-      <wonder_state_year_t401_t402 date folder> <wonder_state_year_unspecified date folder>
+      <wonder_state_year_t401_t402 date folder> <wonder_state_year_unspecified date folder> <iqvia_published_mme date folder>
 """
 import importlib.util
 import pathlib
@@ -158,6 +159,38 @@ def countries(out):
         add("A", "United Kingdom, WHO file: narcotic-coded deaths, all drug poisoning, and the narcotic share", str(r.Year), "deaths",
             getattr(r, ncol), getattr(r, dcol), getattr(r, ncol) / getattr(r, dcol), note="b narcotic-coded, lo all drug poisoning, hi share")
     return m
+
+
+JU = {"Czech Republic": "Czechia", "Netherlands": "Netherlands (Kingdom of the)", "South Korea": "Republic of Korea", "Turkey": "Türkiye",
+      "UK": "United Kingdom", "USA": "United States of America"}
+
+
+def all_opioids(out, iqvia):
+    """The ranking with tramadol and tilidine: Ju and colleagues' IQVIA sales of every opioid analgesic, MME per 1000 a day in 2015."""
+    m = pd.read_csv(out / "tests_countries.csv")
+    j = pd.read_csv(pathlib.Path(iqvia) / "ju2022_national_mme.csv")
+    j["country"] = j.country.replace(JU)
+    k = m.merge(j, on="country", how="inner", validate="1:1")
+    assert len(k) == 44, len(k)
+    paper15 = set(m.nlargest(15, "rx_pre").country)
+    top = k.nlargest(15, "mme_tid_2015")
+    rank = k.mme_tid_2015.rank(ascending=False).astype(int)
+    out_ = sorted(paper15 - set(top.country))
+    lab = "IQVIA sales of all opioid analgesics, tramadol and tilidine included, MME per 1000 a day in 2015 (Ju and colleagues)"
+    add("A", f"ranking on {lab}: the paper's 15 heaviest among the 15 heaviest of the countries both cover", "44 countries", "count",
+        len(paper15 & set(top.country)), n=len(k), note="in: " + ", ".join(sorted(set(top.country) - paper15)) + "; out: "
+        + ", ".join(f"{c} {'not covered' if c not in set(k.country) else 'ranked ' + str(rank[k.country == c].iloc[0])}" for c in out_))
+    rho, p = spearmanr(k.rx_pre, k.mme_tid_2015)
+    add("A", f"ranking on {lab}: Spearman with the paper's INCB prescribing, 2000-11", "44 countries", "rho", rho, p=p, n=len(k))
+    w, wo = top[top.anyill == 1], top[top.anyill == 0]
+    add("A", f"15 heaviest on {lab}: countries with a market by 2019", "15 countries", "count", len(w), n=15, note=", ".join(sorted(w.country)))
+    na = top.country.isin(["United States of America", "Canada"])
+    add("A", f"15 heaviest on {lab}: narcotic-poisoning mortality per 100 000 in 2019-21, USA and Canada against the rest", "15 countries",
+        "Mann-Whitney", b=top[na].narc_1921.min(), lo=top[~na].narc_1921.min(), hi=top[~na].narc_1921.max(),
+        p=mannwhitneyu(top[na].narc_1921, top[~na].narc_1921, method="exact").pvalue, n=15, note="b the lower of the two, lo and hi the range of the rest")
+    add("A", f"15 heaviest on {lab}: median change in narcotic-poisoning mortality (log ratio), with a market by 2019 against without", "15 countries",
+        "Mann-Whitney", b=w.narc_change.median(), lo=wo.narc_change.median(), p=mannwhitneyu(w.narc_change, wo.narc_change, method="exact").pvalue,
+        n=15, note="b the median with a market, lo without")
 
 
 # -------------------------------------------------------------------------------------------------------------------- B states
@@ -544,9 +577,10 @@ def counties(onea, arcos, wonder, dall):
             lab, "difference", r.params.lrx * iqr, ci[0] * iqr, ci[1] * iqr, r.pvalues.lrx, len(k), note="hidden counts at five")
 
 
-def main(out, onea, arcos, wonder, d77, dnew, dall):
+def main(out, onea, arcos, wonder, d77, dnew, dall, iqvia):
     out = pathlib.Path(out)
     countries(out)
+    all_opioids(out, iqvia)
     states(out, pathlib.Path(d77), pathlib.Path(dnew), pathlib.Path(dall))
     counties(onea, arcos, wonder, dall)
     r = pd.DataFrame(RES)
@@ -556,6 +590,6 @@ def main(out, onea, arcos, wonder, d77, dnew, dall):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 8:
+    if len(sys.argv) != 9:
         sys.exit(__doc__)
     main(*sys.argv[1:])
